@@ -13,5 +13,6 @@
 ---
 
 - [Repository](https://github.com/dkwolf1/ha-deco)
+- [Lovelace dashboard card](https://github.com/dkwolf1/ha-tplink-card)
 - [Releases](https://github.com/dkwolf1/ha-deco/releases)
 - [Issues](https://github.com/dkwolf1/ha-deco/issues)

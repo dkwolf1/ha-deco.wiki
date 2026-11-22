@@ -14,6 +14,12 @@ The integration connects to the **local Deco web administration interface** and 
 4. If the Deco uses a self-signed HTTPS certificate, disable **Verify SSL certificate is valid**.
 5. Review [[Configuration]] before changing polling or timeout settings.
 
+## Optional Lovelace dashboard card
+
+The [TP-Link Deco Lovelace card (ha-tplink-card)](https://github.com/dkwolf1/ha-tplink-card) displays mesh topology, connected clients, throughput, Wi-Fi status, and API diagnostics in your Home Assistant dashboard. It is a separate download and uses data from your configured Deco integration.
+
+Follow the [card's installation guide](https://github.com/dkwolf1/ha-tplink-card#installation) to install it through Marketplace, HACS, or manually.
+
 ## Wiki pages
 
 - [[Installation]] - Marketplace, HACS, manual installation, and first setup
