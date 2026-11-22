@@ -40,6 +40,13 @@ https://github.com/dkwolf1/ha-deco
 
 Do not copy only `__init__.py`, and do not create an extra nested directory such as `custom_components/tplink_deco/tplink_deco`.
 
+## Switching from the original repository
+
+1. Create a Home Assistant backup and note your existing Deco entity IDs.
+2. Add `dkwolf1/ha-deco` as a custom repository. If Marketplace or HACS reports that the same integration is already installed, remove the old download through Marketplace or HACS before installing from the new source. Do not delete the configured integration under **Devices & services**.
+3. Install the latest stable ha-deco release, then fully restart Home Assistant. Both repositories use the same `custom_components/tplink_deco` directory; do not manage it from both repositories.
+4. Verify the installed version, repository, existing devices and entities, and polling. Restore the backup if the migration does not work as expected.
+
 ## Add the integration
 
 1. Open **Settings > Devices & services**.
@@ -94,4 +101,4 @@ Back up Home Assistant before updating. Use the current stable release unless a 
 
 v3.15.0 preserves existing configuration entries and migrates the polling switch's old unique ID to an entry-specific ID while preserving its entity ID. Existing automations should continue to use the same switch. Syslog forwarding remains off until explicitly enabled.
 
-Historical beta releases remain available for reference. Use stable v3.15.0 rather than beta.1 or beta.2 for the completed feature set.
+Historical beta releases remain available for reference. Use the [latest stable ha-deco release](https://github.com/dkwolf1/ha-deco/releases/latest) for normal use.
