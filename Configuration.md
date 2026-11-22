@@ -75,6 +75,10 @@ Enabled by default. Home Assistant may combine a Deco client tracker with a devi
 
 Disable this option to keep client trackers separate. Existing combined devices may need to be removed manually after disabling it.
 
+### Enable trackers for new clients
+
+Default: off. Turn this on for a Deco integration entry to enable newly registered client trackers by default. Existing trackers keep their enabled or disabled state, and trackers for the Deco nodes themselves are unaffected. Home Assistant's **Disable new entities** setting still takes precedence.
+
 ### Show WiFi network names
 
 Adds SSID attributes to the read-only WiFi status sensors. Passwords are never read. The attribute may be omitted when firmware does not expose a name.
