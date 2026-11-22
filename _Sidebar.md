@@ -12,6 +12,6 @@
 
 ---
 
-- [Repository](https://github.com/amosyuen/ha-tplink-deco)
-- [Releases](https://github.com/amosyuen/ha-tplink-deco/releases)
-- [Issues](https://github.com/amosyuen/ha-tplink-deco/issues)
+- [Repository](https://github.com/dkwolf1/ha-deco)
+- [Releases](https://github.com/dkwolf1/ha-deco/releases)
+- [Issues](https://github.com/dkwolf1/ha-deco/issues)

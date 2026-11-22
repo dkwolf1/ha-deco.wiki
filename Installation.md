@@ -12,24 +12,12 @@ Manager accounts are intended for the mobile app and do not authenticate against
 
 ## Marketplace or HACS
 
-### Home Assistant 2026.11 and newer
-
-1. Open **Settings > Marketplace**.
-2. Search for **TP-Link Deco**.
-3. Open the integration and select **Install**.
-4. Restart Home Assistant when requested.
-
-### Home Assistant 2026.10 and older
-
-1. Open **HACS > Integrations**.
-2. Search for **TP-Link Deco**.
-3. Install the integration.
-4. Restart Home Assistant.
+Add the repository below as a custom integration repository under **Settings > Marketplace** (Home Assistant 2026.11 and newer) or **HACS > Integrations** (older versions). Install the integration, then restart Home Assistant.
 
 Repository URL:
 
 ```text
-https://github.com/amosyuen/ha-tplink-deco
+https://github.com/dkwolf1/ha-deco
 ```
 
 ## Manual installation

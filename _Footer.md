@@ -1,1 +1,1 @@
-[Repository](https://github.com/amosyuen/ha-tplink-deco) | [Releases](https://github.com/amosyuen/ha-tplink-deco/releases) | [Report an issue](https://github.com/amosyuen/ha-tplink-deco/issues/new/choose)
+[Repository](https://github.com/dkwolf1/ha-deco) | [Releases](https://github.com/dkwolf1/ha-deco/releases) | [Report an issue](https://github.com/dkwolf1/ha-deco/issues/new/choose)

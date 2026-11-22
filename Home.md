@@ -2,7 +2,7 @@
 
 This wiki documents installation, configuration, entities, actions, diagnostics, and troubleshooting for the TP-Link Deco custom integration.
 
-The stable [v3.15.0 release](https://github.com/amosyuen/ha-tplink-deco/releases/tag/v3.15.0) adds manual router-log downloads and optional UDP/TCP syslog forwarding, fixes polling-switch IDs for multiple entries, and improves session cleanup. Forwarding is disabled by default; existing installations do not need to recreate their entries.
+The stable [v3.15.0 release](https://github.com/dkwolf1/ha-deco/releases/tag/v3.15.0) adds manual router-log downloads and optional UDP/TCP syslog forwarding, fixes polling-switch IDs for multiple entries, and improves session cleanup. Forwarding is disabled by default; existing installations do not need to recreate their entries.
 
 The integration connects to the **local Deco web administration interface** and polls Deco nodes and connected clients. Support can vary between models and firmware versions because TP-Link does not provide a stable public API for these endpoints.
 
@@ -33,4 +33,4 @@ The integration connects to the **local Deco web administration interface** and 
 
 ## Getting help
 
-Search existing [issues](https://github.com/amosyuen/ha-tplink-deco/issues) first. When opening a new issue, include the integration version, Home Assistant version, Deco model, hardware version, firmware version, diagnostics, and the relevant sanitized log section.
+Search existing [issues](https://github.com/dkwolf1/ha-deco/issues) first. When opening a new issue, include the integration version, Home Assistant version, Deco model, hardware version, firmware version, diagnostics, and the relevant sanitized log section.
