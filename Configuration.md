@@ -102,6 +102,14 @@ Each entry has an independent polling switch. Its unique ID is scoped to the ent
 
 Successful entry unload/reload stops coordinator activity before a best-effort logout. If a platform refuses to unload, runtime state is retained. A full HA restart is not itself proof that a router logout request was sent.
 
+### Show experimental client blocking controls
+
+Default: off. Enable this in the options for the Deco integration entry you want
+to manage. If Home Assistant can read that mesh's block list, the controls appear
+under **Controls** on the main Deco device. Disabling this option hides the
+device controls; it does not remove existing Deco block rules or disable the
+administrator-only action. See [[Entities and Actions]] for instructions.
+
 ## Syslog forwarding
 
 Available since v3.15.0 and disabled by default. Configure each entry independently.

@@ -95,6 +95,15 @@ Update first. Current releases handle per-node client failures independently, pr
 
 Home Assistant combines devices from different integrations when they share identifiers such as a MAC address. This is expected. Disable **Link client trackers to devices by MAC address** to prevent future matching. Existing combined devices may need manual cleanup.
 
+## Client access controls are missing or the block status is unexpected
+
+- Check that v4.0.0 or later is installed and **Show experimental client blocking controls** is enabled for the intended Deco entry. The controls are on the main Deco device, not on the client device.
+- The controls only appear after a successful block list read at setup. If the Deco was temporarily unavailable, reload the integration and check again. Legacy encrypted sessions are unsupported.
+- After changing a rule in the Deco app, press **Refresh client block list**. If Home Assistant could not verify a change, check the app before retrying.
+- If a client is listed as blocked but still responds locally, distinguish access over your LAN from Internet access. The integration reports the Deco rule; firmware determines which traffic it blocks.
+
+See [[Entities and Actions]] for the full procedure.
+
 ## Firmware update broke the integration
 
 TP-Link changes local endpoints between firmware releases. Include the exact model, hardware revision, full firmware build, and whether the local web UI and Deco app still return correct data. Do not assume that behavior from another hardware revision applies to yours.
