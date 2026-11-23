@@ -2,7 +2,7 @@
 
 This wiki documents installation, configuration, entities, actions, diagnostics, and troubleshooting for the TP-Link Deco custom integration.
 
-See the [latest stable release](https://github.com/dkwolf1/ha-deco/releases/latest) for current downloads and release notes. Starting with v4.0.0, Home Assistant administrators can [block and unblock individual clients](Entities-and-Actions#client-access-experimental) on supported Deco firmware. The device controls are off by default, and no migration is required when updating an existing installation from this repository.
+See the [latest stable release](https://github.com/dkwolf1/ha-deco/releases/latest) for current downloads and release notes. On supported Deco firmware, administrators can [block and unblock clients](Entities-and-Actions#client-access-experimental) since v4.0.0 and [rename connected clients](Entities-and-Actions#client-renaming-experimental) since v4.1.0. Both sets of device controls are opt-in and can be enabled independently.
 
 The integration connects to the **local Deco web administration interface** and polls Deco nodes and connected clients. Support can vary between models and firmware versions because TP-Link does not provide a stable public API for these endpoints.
 

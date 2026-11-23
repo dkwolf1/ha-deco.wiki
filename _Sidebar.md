@@ -5,6 +5,7 @@
 - [[Configuration]]
 - [[Entities and Actions|Entities-and-Actions]]
 - [Client Access](Entities-and-Actions#client-access-experimental)
+- [Client Renaming](Entities-and-Actions#client-renaming-experimental)
 - [[Syslog]]
 - [[Troubleshooting]]
 - [[Diagnostics and Bug Reports|Diagnostics-and-Bug-Reports]]

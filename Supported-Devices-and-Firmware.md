@@ -36,6 +36,13 @@ Basic tracking support does not imply support for every optional endpoint. The m
 
 Blocking and unblocking were live-tested on a Deco X50 with v4.0.0. Other models and firmware versions have not been verified for this feature. Legacy encrypted local web sessions do not support it. Basic tracking support does not imply client access support. See [Client Access](Entities-and-Actions#client-access-experimental).
 
+### Client renaming
+
+The v4.1.0 rename action and device controls were live-tested on a Deco X50.
+Renaming requires the local firmware to accept and verify name changes while
+preserving the existing client type. It is not supported over legacy encrypted
+sessions. See [Client Renaming](Entities-and-Actions#client-renaming-experimental).
+
 ### Deco X20
 
 Some firmware has been reported to briefly interrupt wireless backhaul while processing `device_list`. Configure a longer Deco status interval or use `0` for startup-only status polling.

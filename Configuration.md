@@ -110,6 +110,13 @@ under **Controls** on the main Deco device. Disabling this option hides the
 device controls; it does not remove existing Deco block rules or disable the
 administrator-only action. See [Client Access](Entities-and-Actions#client-access-experimental) for instructions.
 
+### Show experimental client renaming controls
+
+Default: off. Available since v4.1.0. This adds a client selector, a draft name
+field, and an Apply button to the main Deco device. Enable it independently of
+client blocking. Disabling it hides the controls without reverting names or
+disabling the administrator-only action. See [Client Renaming](Entities-and-Actions#client-renaming-experimental).
+
 ## Syslog forwarding
 
 Available since v3.15.0 and disabled by default. Configure each entry independently.

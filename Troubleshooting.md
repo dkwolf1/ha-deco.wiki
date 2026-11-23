@@ -104,6 +104,15 @@ Home Assistant combines devices from different integrations when they share iden
 
 See [Client Access](Entities-and-Actions#client-access-experimental) for the full procedure.
 
+## Client renaming controls are missing or the rename was not verified
+
+- Install v4.1.0 or later and enable **Show experimental client renaming controls** on the intended Deco entry. Look on the main Deco device, not on the client device. The option is separate from client blocking.
+- If the client is not selectable, make sure it is connected and regular client polling is running. The controls use the existing client list.
+- Press Enter in the name field before pressing **Apply**. If the action reports a failure, check the app before retrying; the Deco may have accepted a change that Home Assistant could not verify.
+- Legacy encrypted firmware cannot rename clients through this integration. If the firmware does not report the existing client type, no rename is sent.
+
+See [Client Renaming](Entities-and-Actions#client-renaming-experimental) for the full procedure.
+
 ## Firmware update broke the integration
 
 TP-Link changes local endpoints between firmware releases. Include the exact model, hardware revision, full firmware build, and whether the local web UI and Deco app still return correct data. Do not assume that behavior from another hardware revision applies to yours.

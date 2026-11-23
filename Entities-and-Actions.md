@@ -66,18 +66,37 @@ legacy encrypted sessions are not supported.
 
 1. As a Home Assistant administrator, open **Settings > Devices & services > TP-Link Deco**, then open the options for your Deco entry.
 2. Turn on **Show experimental client blocking controls** and save.
-3. Open the **main Deco** device, then choose a device in **Client access** under **Controls**. Check its name and MAC address before proceeding.
-4. Press **Block client** or **Unblock client**. Only test with a device you can safely disconnect. Do not select Home Assistant or the device you need to recover access.
-5. Use **Refresh client block list** to read changes made in the Deco app. A successful Home Assistant write is verified against the block list.
+3. Open the **main Deco** device. Under **Controls**, use **Client access: 1. Select client**. Check the name and MAC address before proceeding.
+4. Press **Client access: 2. Block** or **Client access: 3. Unblock**. Only test with a device you can safely disconnect. Do not select Home Assistant or the device you need to recover access.
+5. Use **Client access: 4. Refresh block list** after changes in the Deco app. A successful Home Assistant write is verified against the block list.
 
-Dutch labels: **Toon experimentele clientblokkering**, **Clienttoegang**,
-**Client blokkeren**, **Client deblokkeren**, and **Clientblokkeerlijst vernieuwen**.
+The numbered labels are new in v4.1.0. On v4.0.0, look for **Client access**,
+**Block client**, **Unblock client**, and **Refresh client block list**. In
+Dutch, the v4.1.0 controls start with **Blokkering**.
 
 Blocking requires a known Deco client. Blocked clients remain selectable even
 if they disappear from the online list. The displayed status describes the
 router rule, not a test of connectivity: a local service may remain reachable
 depending on how the firmware enforces the rule. Ordinary polling and tracker
 settings do not need to change.
+
+### Client renaming (experimental)
+
+Available in v4.1.0 and later on supported firmware. The maintainer tested the
+action and device controls on a Deco X50. Legacy encrypted sessions do not
+support renaming.
+
+1. As a Home Assistant administrator, open the options for the intended Deco entry.
+2. Enable **Show experimental client renaming controls** and save.
+3. Open the **main Deco** device. Under **Controls**, use **Client rename: 1. Select client** to select a connected client. This selection is separate from blocking.
+4. Enter the name in **Client rename: 2. New name** and press Enter to save the draft.
+5. Press **Client rename: 3. Apply** to send the change to the Deco.
+
+In Dutch, these controls start with **Clientnaam**. The name must be printable,
+nonempty, and at most 32 UTF-8 bytes. Selecting another client or clearing the
+selection discards the draft. The Deco name is verified after the write, and
+Home Assistant can pick up the changed display name during normal polling.
+Entity IDs do not change.
 
 ## Actions
 
@@ -97,6 +116,24 @@ Replace the example MAC with the client's MAC. Set `blocked: false` to unblock.
 Select the Deco entry (the `config_entry_id` field) when more than one is loaded.
 The optional response contains `blocked` (the verified rule state) and
 `changed` (whether the action changed the rule).
+
+### Rename client action (experimental)
+
+In **Developer tools > Actions**, administrators can call
+`tplink_deco.rename_client` without enabling the device controls.
+
+```yaml
+action: tplink_deco.rename_client
+data:
+  mac: "02:00:00:00:00:01"
+  name: "Living room display"
+```
+
+Replace the example MAC with the connected client's MAC. Select the Deco entry
+(`config_entry_id`) when more than one entry is loaded. The optional response has
+`name` and `changed`; if the name was already correct, no write is sent and
+`changed` is false. If the Deco cannot verify a change, check the Deco app
+before retrying.
 
 ### Pause and resume polling
 

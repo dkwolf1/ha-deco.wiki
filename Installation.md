@@ -104,6 +104,6 @@ Back up Home Assistant before updating. Use the current stable release unless a 
 - Do not delete the configured integration, its devices, or registry files merely to update the code.
 - Verify the loaded version on the integration page. A reload alone does not replace already-imported Python modules.
 
-Updating an existing installation of `dkwolf1/ha-deco` from v3.16.0 to v4.0.0 does not require migrating configuration or recreating entities. The new [client access device controls](Entities-and-Actions#client-access-experimental) are off by default. This is separate from [switching from the original repository](#switching-from-the-original-repository).
+Updating an existing installation of `dkwolf1/ha-deco` from v4.0.0 to v4.1.0 does not require migrating configuration or recreating entities. [Client renaming controls](Entities-and-Actions#client-renaming-experimental) are off by default, and existing blocking settings are preserved. This is separate from [switching from the original repository](#switching-from-the-original-repository).
 
 Historical beta releases remain available for reference. Use the [latest stable ha-deco release](https://github.com/dkwolf1/ha-deco/releases/latest) for normal use.

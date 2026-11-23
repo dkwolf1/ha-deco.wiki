@@ -28,6 +28,10 @@ Home Assistant can combine devices that share the same MAC address. Disable **Li
 
 Yes, on supported firmware with v4.0.0 or later. The optional controls are on the main Deco device, not the client's page. See [Client Access](Entities-and-Actions#client-access-experimental) for setup and firmware limitations.
 
+## Can I rename a Deco client?
+
+Yes, on supported firmware with v4.1.0 or later. This changes the client's name on the Deco itself, not its Home Assistant entity ID. See [Client Renaming](Entities-and-Actions#client-renaming-experimental).
+
 ## Why are some entities disabled?
 
 Home Assistant disables some diagnostic or optional entities by default. Open the device's entity list and enable the entity manually. Main WiFi status is intentionally disabled by default.
