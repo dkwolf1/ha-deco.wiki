@@ -42,10 +42,15 @@ Do not copy only `__init__.py`, and do not create an extra nested directory such
 
 ## Switching from the original repository
 
-1. Create a Home Assistant backup and note your existing Deco entity IDs.
-2. Add `dkwolf1/ha-deco` as a custom repository. If Marketplace or HACS reports that the same integration is already installed, remove the old download through Marketplace or HACS before installing from the new source. Do not delete the configured integration under **Devices & services**.
-3. Install the latest stable ha-deco release, then fully restart Home Assistant. Both repositories use the same `custom_components/tplink_deco` directory; do not manage it from both repositories.
-4. Verify the installed version, repository, existing devices and entities, and polling. Restore the backup if the migration does not work as expected.
+Both repositories use the same integration domain and the same `custom_components/tplink_deco` directory. Do not install or manage both copies at once. Create a Home Assistant backup before switching.
+
+**Marketplace (Home Assistant 2026.11):** If the original repository is installed and Marketplace shows **TP-Link Deco is in use**, cancel the uninstall prompt. Marketplace requires the existing Deco configuration to be removed before it will uninstall that download. It also blocks installation from the new repository while the original owns the directory. There is no supported in-place switch through that prompt that preserves your setup.
+
+- To keep your existing configuration, devices, and entity IDs, stay on the original installation for now. Do not select **Delete and uninstall**, delete the Deco entry under **Devices & services**, or edit `.storage` to work around this warning. Follow [Home Assistant Core #190454](https://github.com/home-assistant/core/issues/190454) for a supported way to switch.
+- If you are intentionally starting over, back up Home Assistant and note your settings and entity IDs first. Remove the old Deco setup and its Marketplace download, install `dkwolf1/ha-deco`, fully restart Home Assistant, and configure Deco again. Check automations and dashboards afterward; do not assume all entity IDs are preserved.
+- If there is no existing Deco setup or download to migrate, use the normal [Marketplace installation steps](#marketplace-or-hacs) above.
+
+**Older HACS installations:** If HACS lets you remove only the old download, do that without removing the configured Deco integration. Install the latest stable release from `dkwolf1/ha-deco` as a custom repository, then fully restart Home Assistant. Verify the source repository, installed version, existing devices and entities, and polling. If the uninstall prompt also requires deleting the Deco configuration, cancel it and keep the existing installation.
 
 ## Add the integration
 
