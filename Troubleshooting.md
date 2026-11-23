@@ -50,7 +50,7 @@ A local test message confirms only the local receiver. A HA message saying it fo
 
 ## Forwarding only the newest 1000 of ... Deco system log lines
 
-This is an intentional limit, not a crash. If 3,322 new lines are fetched, only the newest 1,000 are sent and 2,322 are skipped. They are not queued for a later poll.
+This warning applies to v3.15.0 through v3.15.2. If 3,322 new lines were fetched, only the newest 1,000 were sent. Since v3.15.3, the integration sends new lines oldest first in batches and saves its position after each completed batch. Check the warning timestamp and loaded version before assuming the old behavior is still active.
 
 Use a more selective minimum log level when full detail is unnecessary. Do not automatically shorten the interval on a busy mesh: downloads occupy the shared router API session. For a one-off full log, use the manual download action and handle the result as sensitive data.
 
@@ -102,7 +102,7 @@ Home Assistant combines devices from different integrations when they share iden
 - After changing a rule in the Deco app, press **Refresh client block list**. If Home Assistant could not verify a change, check the app before retrying.
 - If a client is listed as blocked but still responds locally, distinguish access over your LAN from Internet access. The integration reports the Deco rule; firmware determines which traffic it blocks.
 
-See [[Entities and Actions]] for the full procedure.
+See [Client Access](Entities-and-Actions#client-access-experimental) for the full procedure.
 
 ## Firmware update broke the integration
 

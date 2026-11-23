@@ -37,8 +37,8 @@ Start with the default interval. Prefer a more selective level such as WARNING f
 - Changing the minimum log level also establishes a new position.
 - Restarting HA resumes from the per-entry saved position when it still exists in the retained router log.
 - Empty downloads are ignored. The first non-overlapping download is skipped; another non-empty download with no overlap is treated as new log content.
-- Each poll sends at most the newest **1,000 new lines**. Older excess lines are discarded, not queued.
-- A reported send failure retains the position for a later poll to retry.
+- Since v3.15.3, new lines are sent oldest first in batches of up to **1,000 lines**. A poll can send more than one batch.
+- The saved position advances after each completed batch. If sending is interrupted, a later poll can resume at that point as long as the matching lines are still retained by the Deco.
 - UDP has no delivery acknowledgement. TCP can duplicate a partially delivered batch when a retry is necessary.
 - The entry's polling switch pauses forwarding. An already-running download or send may finish.
 - Disabling forwarding removes its saved position when the entry reloads. Re-enabling starts fresh and skips the existing history.
@@ -53,7 +53,7 @@ For example:
 Forwarding only the newest 1000 of 3322 Deco system log lines
 ```
 
-This means 1,000 lines were selected and 2,322 older excess lines were skipped. It is not a crash, but the missing lines will not be forwarded later. The warning can repeat on verbose firmware.
+This warning came from v3.15.0 through v3.15.2. It means 1,000 lines were selected and 2,322 older excess lines were skipped. Update to v3.15.3 or newer for checkpointed batches. If the warning is still visible, check its timestamp and the loaded integration version.
 
 ## Temporary Windows receiver test
 
@@ -189,6 +189,6 @@ No output from the final command means those named rules are absent. Existing un
 - **Local probe works but HA does not:** the probe does not test the inbound network path from HA.
 - **One warning then no more polls:** check whether the firmware uses the unsupported legacy encrypted transport.
 - **Older warning remains after disabling:** inspect its timestamp and occurrence count; an old HA log entry does not mean forwarding is still active.
-- **Repeated cap warnings:** reduce log verbosity if appropriate; understand that excess lines are being discarded.
+- **Newest-1,000 cap warning:** check the warning timestamp and the loaded integration version. Current releases do not deliberately discard older lines at the batch limit.
 
 For a report, follow [[Diagnostics-and-Bug-Reports]] and include sanitized HA forwarding messages, receiver results, protocol, interval, model and exact firmware. Do not publish raw router authentication material.

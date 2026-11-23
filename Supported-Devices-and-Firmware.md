@@ -32,6 +32,10 @@ The documented S7 firmware `1.3.0 Build 20220609 Rel. 64814` uses a legacy encry
 
 Basic tracking support does not imply support for every optional endpoint. The manual download implementation was live tested by its contributor on an X50-5G. The maintainer also tested manual download, UDP/TCP forwarding, restart recovery and disabling forwarding on their own mesh for v3.15.0. These results are not a guarantee for all models listed above.
 
+### Client access
+
+Blocking and unblocking were live-tested on a Deco X50 with v4.0.0. Other models and firmware versions have not been verified for this feature. Legacy encrypted local web sessions do not support it. Basic tracking support does not imply client access support. See [Client Access](Entities-and-Actions#client-access-experimental).
+
 ### Deco X20
 
 Some firmware has been reported to briefly interrupt wireless backhaul while processing `device_list`. Configure a longer Deco status interval or use `0` for startup-only status polling.

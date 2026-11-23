@@ -64,11 +64,14 @@ Since v3.15.0, polling switches use entry-specific unique IDs. The legacy regist
 Available in v4.0.0 and later on supported firmware. Tested on the Deco X50;
 legacy encrypted sessions are not supported.
 
-1. Open **Settings > Devices & services > TP-Link Deco**, then open the options for your Deco entry.
+1. As a Home Assistant administrator, open **Settings > Devices & services > TP-Link Deco**, then open the options for your Deco entry.
 2. Turn on **Show experimental client blocking controls** and save.
 3. Open the **main Deco** device, then choose a device in **Client access** under **Controls**. Check its name and MAC address before proceeding.
 4. Press **Block client** or **Unblock client**. Only test with a device you can safely disconnect. Do not select Home Assistant or the device you need to recover access.
 5. Use **Refresh client block list** to read changes made in the Deco app. A successful Home Assistant write is verified against the block list.
+
+Dutch labels: **Toon experimentele clientblokkering**, **Clienttoegang**,
+**Client blokkeren**, **Client deblokkeren**, and **Clientblokkeerlijst vernieuwen**.
 
 Blocking requires a known Deco client. Blocked clients remain selectable even
 if they disappear from the online list. The displayed status describes the

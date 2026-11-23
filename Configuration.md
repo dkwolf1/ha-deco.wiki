@@ -108,7 +108,7 @@ Default: off. Enable this in the options for the Deco integration entry you want
 to manage. If Home Assistant can read that mesh's block list, the controls appear
 under **Controls** on the main Deco device. Disabling this option hides the
 device controls; it does not remove existing Deco block rules or disable the
-administrator-only action. See [[Entities and Actions]] for instructions.
+administrator-only action. See [Client Access](Entities-and-Actions#client-access-experimental) for instructions.
 
 ## Syslog forwarding
 

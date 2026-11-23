@@ -2,7 +2,7 @@
 
 This wiki documents installation, configuration, entities, actions, diagnostics, and troubleshooting for the TP-Link Deco custom integration.
 
-The stable [v3.15.0 release](https://github.com/dkwolf1/ha-deco/releases/tag/v3.15.0) adds manual router-log downloads and optional UDP/TCP syslog forwarding, fixes polling-switch IDs for multiple entries, and improves session cleanup. Forwarding is disabled by default; existing installations do not need to recreate their entries.
+See the [latest stable release](https://github.com/dkwolf1/ha-deco/releases/latest) for current downloads and release notes. Starting with v4.0.0, Home Assistant administrators can [block and unblock individual clients](Entities-and-Actions#client-access-experimental) on supported Deco firmware. The device controls are off by default, and no migration is required when updating an existing installation from this repository.
 
 The integration connects to the **local Deco web administration interface** and polls Deco nodes and connected clients. Support can vary between models and firmware versions because TP-Link does not provide a stable public API for these endpoints.
 

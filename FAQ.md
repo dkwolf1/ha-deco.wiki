@@ -24,6 +24,10 @@ No. WiFi status is read-only because local write endpoints are not reliable acro
 
 Home Assistant can combine devices that share the same MAC address. Disable **Link client trackers to devices by MAC address** if you want Deco client trackers kept separate.
 
+## Can I block or unblock a client?
+
+Yes, on supported firmware with v4.0.0 or later. The optional controls are on the main Deco device, not the client's page. See [Client Access](Entities-and-Actions#client-access-experimental) for setup and firmware limitations.
+
 ## Why are some entities disabled?
 
 Home Assistant disables some diagnostic or optional entities by default. Open the device's entity list and enable the entity manually. Main WiFi status is intentionally disabled by default.
@@ -54,7 +58,7 @@ Yes, since v3.15.0. Enable forwarding in the entry's integration options and con
 
 ## Is syslog a complete log archive?
 
-No. Each poll forwards at most the newest 1,000 new lines and skips older excess lines. UDP delivery is best effort; TCP retries can duplicate partially delivered data. Use manual download when you need the full log currently retained by the router.
+No. Since v3.15.3, new lines are sent oldest first in batches of up to 1,000. UDP delivery is best effort, TCP retries can duplicate part of a batch, and the Deco can rotate older entries out of its log. Use manual download when you need the full log currently retained by the router.
 
 ## Is syslog encrypted or automatically anonymized?
 

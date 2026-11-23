@@ -4,6 +4,7 @@
 - [[Installation]]
 - [[Configuration]]
 - [[Entities and Actions|Entities-and-Actions]]
+- [Client Access](Entities-and-Actions#client-access-experimental)
 - [[Syslog]]
 - [[Troubleshooting]]
 - [[Diagnostics and Bug Reports|Diagnostics-and-Bug-Reports]]
