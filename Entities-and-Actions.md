@@ -47,7 +47,13 @@ Most technical sensors appear in the device's **Diagnostics** section.
 - Guest WiFi status
 - IoT WiFi status
 
-WiFi sensors are read-only. Changing WiFi state is not supported because local write endpoints are unreliable across models and firmware versions.
+WiFi status sensors are read-only and do not switch networks on or off.
+
+### Wi-Fi channels and advice (v4.2.0-beta.1 prerelease)
+
+Under **Diagnostics**, supported firmware can expose per-band channel and
+channel width (MHz). The optional Wi-Fi advice sensor shows the Deco's verdict
+after an on-demand request. See [Experimental Wi-Fi optimization](Configuration#experimental-wi-fi-optimization-v420-beta1) for setup and the X50 test scope.
 
 ## Controls
 
@@ -56,6 +62,11 @@ WiFi sensors are read-only. Changing WiFi state is not supported because local w
 - `button.refresh_deco_status` - refresh nodes and topology immediately
 
 Entity IDs can differ when Home Assistant resolves naming conflicts. Use the entity registry instead of assuming an exact entity ID.
+
+**Breaking UI change in v4.2.0-beta.1:** Polling, polling interval, blocking and
+renaming move to **Configuration**. Existing entity IDs remain unchanged.
+**Scan Wi-Fi (preview)** appears under **Controls**; **Optimize Wi-Fi (preview)** is
+under **Configuration** when enabled.
 
 Since v3.15.0, polling switches use entry-specific unique IDs. The legacy registry entry is migrated for its owning entry so its entity ID is retained.
 
@@ -66,7 +77,7 @@ legacy encrypted sessions are not supported.
 
 1. As a Home Assistant administrator, open **Settings > Devices & services > TP-Link Deco**, then open the options for your Deco entry.
 2. Turn on **Show experimental client blocking controls** and save.
-3. Open the **main Deco** device. Under **Controls**, use **Client access: 1. Select client**. Check the name and MAC address before proceeding.
+3. Open the **main Deco** device. Under **Controls** (or **Configuration** in v4.2.0-beta.1), use **Client access: 1. Select client**. Check the name and MAC address before proceeding.
 4. Press **Client access: 2. Block** or **Client access: 3. Unblock**. Only test with a device you can safely disconnect. Do not select Home Assistant or the device you need to recover access.
 5. Use **Client access: 4. Refresh block list** after changes in the Deco app. A successful Home Assistant write is verified against the block list.
 
@@ -88,7 +99,7 @@ support renaming.
 
 1. As a Home Assistant administrator, open the options for the intended Deco entry.
 2. Enable **Show experimental client renaming controls** and save.
-3. Open the **main Deco** device. Under **Controls**, use **Client rename: 1. Select client** to select a connected client. This selection is separate from blocking.
+3. Open the **main Deco** device. Under **Controls** (or **Configuration** in v4.2.0-beta.1), use **Client rename: 1. Select client** to select a connected client. This selection is separate from blocking.
 4. Enter the name in **Client rename: 2. New name** and press Enter to save the draft.
 5. Press **Client rename: 3. Apply** to send the change to the Deco.
 

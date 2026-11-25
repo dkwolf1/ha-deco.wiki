@@ -33,6 +33,28 @@ Leave this enabled only when the Deco presents a certificate trusted by Home Ass
 
 Disabling verification does not change HTTPS encryption. It disables validation of the certificate's trust chain, which is commonly required for local router certificates.
 
+## Experimental Wi-Fi optimization (v4.2.0-beta.1)
+
+This optional feature is available in the prerelease and is off by default.
+Live scanning and optimization were tested on the Deco X50 (hardware 1.0,
+firmware 1.11.1 Build 26081714 Rel. 32981). Other firmware and models have not
+been validated. Stable releases do not have these test controls.
+
+1. As a Home Assistant administrator, open **Settings > Devices & services > TP-Link Deco** and open the options for your Deco entry.
+2. Enable **Enable experimental Wi-Fi optimization** and enter the TP-Link owner account email. The integration reuses the configured owner password. The first setup may need internet access to install its pinned dependency.
+3. Submit the form. Home Assistant retrieves the main Deco's public SSH key without logging in. Verify that the displayed local address is your main Deco and confirm its fingerprint only on a trusted network. Compare with a previously verified fingerprint when available. No terminal is required.
+4. Open the main Deco device. Press **Scan Wi-Fi (preview)** under **Controls**. Find the advice, channels, and channel widths under **Diagnostics**.
+5. If the Deco recommends optimization, press **Optimize Wi-Fi (preview)** under **Configuration** twice within 30 seconds, using the same administrator account. Wi-Fi may briefly disconnect. Check the advice and channels again after reconnecting.
+
+A scan acknowledgement does not by itself prove that a complete scan was
+observed. The advice is a Deco verdict, not a list of neighboring networks.
+There is no automatic background optimization.
+
+If a key changes unexpectedly, do not accept it. Verify the address and reason
+for the change first. After an intentional replacement or reset, use
+**Retrieve and confirm the SSH fingerprint again** to review the new key.
+Canceling the confirmation leaves the saved settings unchanged.
+
 ## Polling settings
 
 ### Polling interval
