@@ -48,7 +48,7 @@ sessions. See [Client Renaming](Entities-and-Actions#client-renaming-experimenta
 | Model and firmware | Wi-Fi optimization | Guest Wi-Fi | IoT Wi-Fi |
 | --- | --- | --- | --- |
 | Deco X50, hardware 1.0, firmware 1.11.1 Build 26081714 Rel. 32981 | Maintainer tested | Maintainer tested on 2.4 and 5 GHz together | Maintainer tested on 2.4 GHz only |
-| Deco XE75 mesh, mixed firmware 1.5.0 and 1.5.1 | [Community confirmed](https://github.com/dkwolf1/ha-deco/discussions/29) | Not tested | Not tested |
+| Deco XE75 mixed mesh: 3 x hardware V1.0 (including the main Deco), firmware 1.5.1 Build 26090212 Rel. 23251; 1 x hardware V3.0, firmware 1.5.0 Build 20260603 Rel. 14401 | [Community tested on this mixed mesh](https://github.com/dkwolf1/ha-deco/discussions/29#discussioncomment-19932364) | Not tested | Not tested |
 
 These are specific test results, not model-wide guarantees. See
 [setup and limitations](Configuration#experimental-wi-fi-switches-v420-beta2).

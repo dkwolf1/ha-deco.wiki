@@ -54,7 +54,7 @@ optional switches introduced in v4.2.0-beta.2 are separate entities.
 
 Under **Diagnostics**, supported firmware can expose per-band channel and
 channel width (MHz). The optional Wi-Fi advice sensor shows the Deco's verdict
-after an on-demand request. See [Experimental Wi-Fi optimization](Configuration#experimental-wi-fi-optimization-v420-beta1) for setup and the X50 test scope.
+after an on-demand request. See [Experimental Wi-Fi optimization](Configuration#experimental-wi-fi-optimization-v420-beta1) for setup and [Supported Devices and Firmware](Supported-Devices-and-Firmware#experimental-wi-fi-controls-v420-prereleases) for the X50 and XE75 test results.
 
 ## Controls
 
