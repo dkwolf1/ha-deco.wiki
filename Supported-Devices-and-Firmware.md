@@ -43,6 +43,16 @@ Renaming requires the local firmware to accept and verify name changes while
 preserving the existing client type. It is not supported over legacy encrypted
 sessions. See [Client Renaming](Entities-and-Actions#client-renaming-experimental).
 
+### Experimental Wi-Fi controls (v4.2.0 prereleases)
+
+| Model and firmware | Wi-Fi optimization | Guest Wi-Fi | IoT Wi-Fi |
+| --- | --- | --- | --- |
+| Deco X50, hardware 1.0, firmware 1.11.1 Build 26081714 Rel. 32981 | Maintainer tested | Maintainer tested on 2.4 and 5 GHz together | Maintainer tested on 2.4 GHz only |
+| Deco XE75 mesh, mixed firmware 1.5.0 and 1.5.1 | [Community confirmed](https://github.com/dkwolf1/ha-deco/discussions/29) | Not tested | Not tested |
+
+These are specific test results, not model-wide guarantees. See
+[setup and limitations](Configuration#experimental-wi-fi-switches-v420-beta2).
+
 ### Deco X20
 
 Some firmware has been reported to briefly interrupt wireless backhaul while processing `device_list`. Configure a longer Deco status interval or use `0` for startup-only status polling.

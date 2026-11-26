@@ -37,8 +37,9 @@ Disabling verification does not change HTTPS encryption. It disables validation 
 
 This optional feature is available in the prerelease and is off by default.
 Live scanning and optimization were tested on the Deco X50 (hardware 1.0,
-firmware 1.11.1 Build 26081714 Rel. 32981). Other firmware and models have not
-been validated. Stable releases do not have these test controls.
+firmware 1.11.1 Build 26081714 Rel. 32981). A community member also reported
+successful optimization on a [Deco XE75 mesh running 1.5.0 and 1.5.1](https://github.com/dkwolf1/ha-deco/discussions/29).
+These results do not establish support on other models or firmware.
 
 1. As a Home Assistant administrator, open **Settings > Devices & services > TP-Link Deco** and open the options for your Deco entry.
 2. Enable **Enable experimental Wi-Fi optimization** and enter the TP-Link owner account email. The integration reuses the configured owner password. The first setup may need internet access to install its pinned dependency.
@@ -54,6 +55,26 @@ If a key changes unexpectedly, do not accept it. Verify the address and reason
 for the change first. After an intentional replacement or reset, use
 **Retrieve and confirm the SSH fingerprint again** to review the new key.
 Canceling the confirmation leaves the saved settings unchanged.
+
+## Experimental Wi-Fi switches (v4.2.0-beta.2)
+
+The switches reuse the confirmed fingerprint and owner credentials from
+[Experimental Wi-Fi optimization](#experimental-wi-fi-optimization-v420-beta1).
+The normal Wi-Fi status sensors work independently and remain read-only.
+
+1. Configure and enable the experimental Wi-Fi option as described above.
+2. Under **Settings > Devices & services > Entities**, show disabled entities and enable **Guest Wi-Fi (preview)** and/or **IoT Wi-Fi 2.4 GHz (preview)** for the main Deco.
+3. Open the main Deco and use the switches under **Configuration** as a Home Assistant administrator. Compare the result with the Deco app.
+
+Both switches were tested on a Deco X50 (hardware 1.0, firmware 1.11.1 Build
+26081714 Rel. 32981). Guest Wi-Fi controls the two tested guest bands together.
+For IoT Wi-Fi, keep the app set to **2.4 GHz only**. The preview does not change
+the selected bands or security and will not write if 5 GHz IoT is active.
+The XE75 optimization report does not cover these switches.
+
+Switching off a network disconnects its clients. Use the Deco app for other
+band combinations or if a change is unverified. The switches do not retry
+an unconfirmed write automatically.
 
 ## Polling settings
 

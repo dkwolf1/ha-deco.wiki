@@ -47,7 +47,8 @@ Most technical sensors appear in the device's **Diagnostics** section.
 - Guest WiFi status
 - IoT WiFi status
 
-WiFi status sensors are read-only and do not switch networks on or off.
+WiFi status sensors are read-only and do not switch networks on or off. The
+optional switches introduced in v4.2.0-beta.2 are separate entities.
 
 ### Wi-Fi channels and advice (v4.2.0-beta.1 prerelease)
 
@@ -66,7 +67,9 @@ Entity IDs can differ when Home Assistant resolves naming conflicts. Use the ent
 **Breaking UI change in v4.2.0-beta.1:** Polling, polling interval, blocking and
 renaming move to **Configuration**. Existing entity IDs remain unchanged.
 **Scan Wi-Fi (preview)** appears under **Controls**; **Optimize Wi-Fi (preview)** is
-under **Configuration** when enabled.
+under **Configuration** when enabled. The beta 2 **Guest Wi-Fi (preview)** and
+**IoT Wi-Fi 2.4 GHz (preview)** switches also appear there after you enable them.
+See [setup and limitations](Configuration#experimental-wi-fi-switches-v420-beta2).
 
 Since v3.15.0, polling switches use entry-specific unique IDs. The legacy registry entry is migrated for its owning entry so its entity ID is retained.
 
