@@ -72,6 +72,15 @@ For IoT Wi-Fi, keep the app set to **2.4 GHz only**. The preview does not change
 the selected bands or security and will not write if 5 GHz IoT is active.
 The XE75 optimization report does not cover these switches.
 
+> **Security warning (including Deco X50):** The Deco IoT network is a separate
+> Wi-Fi name (SSID), not a separate IP subnet or VLAN. Turning on the IoT Wi-Fi
+> switch does not isolate IoT devices from the main LAN. Treat both SSIDs as
+> part of the same network unless you have explicitly configured and verified
+> isolation. On supported firmware, [Device Isolation](https://www.tp-link.com/us/support/faq/3968/)
+> is a separate setting in the Deco app and can affect local Home Assistant
+> discovery and control. For subnet-level separation, use a dedicated VLAN or
+> subnet with firewall rules that restrict traffic to the main LAN.
+
 Switching off a network disconnects its clients. Use the Deco app for other
 band combinations or if a change is unverified. The switches do not retry
 an unconfirmed write automatically.
