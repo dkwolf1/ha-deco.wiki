@@ -34,6 +34,8 @@ If the log says `unexpected character, expected a JSON value`, the selected addr
 
 ## Authentication and session conflicts
 
+If setup returns HTTP 403 after an apparently successful login, manually type the local username `admin` (lowercase, no spaces) and your Deco owner password instead of using password-manager autofill. Some Deco firmware can return HTTP 200 and issue a session cookie and token at login, then reject the first device-list request. See [issue #32](https://github.com/dkwolf1/ha-deco/issues/32#issuecomment-7212932133).
+
 The Deco permits a limited number of local owner sessions. Logging into the app or web portal as the owner can invalidate Home Assistant's session. Use a manager account for daily app access and reserve the owner account for Home Assistant.
 
 Current releases automatically recover from common stale-session 401/403 responses and apply bounded handling for transient HTTP 500 client endpoint failures. Persistent failures still require logs because firmware behavior differs.
