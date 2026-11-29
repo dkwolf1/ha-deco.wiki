@@ -45,6 +45,17 @@ Start with the default interval. Prefer a more selective level such as WARNING f
 
 This feature is not a guaranteed or lossless log archive. A manual download can capture the full log currently retained by the Deco.
 
+### Old timestamps just after a Deco restart
+
+If your receiver rejects messages while the Deco clock is unsynchronized, turn
+on **Use Home Assistant time for syslog entries over 24 hours old** in the
+integration options. For any forwarded line more than 24 hours behind, the
+RFC 5424 header uses the time Home Assistant processes the batch and the
+message retains the original time as `[Deco timestamp: ...]`.
+
+This option is off by default and also affects genuinely old lines if they
+are forwarded. Recent timestamps and manual log downloads are unchanged.
+
 ## Interpreting the cap warning
 
 For example:
