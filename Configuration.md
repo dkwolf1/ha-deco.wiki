@@ -60,6 +60,12 @@ for the change first. After an intentional replacement or reset, use
 **Retrieve and confirm the SSH fingerprint again** to review the new key.
 Canceling the confirmation leaves the saved settings unchanged.
 
+> **Access Point mode:** One Deco X50 V1.0 mesh on firmware 1.11.1 Build
+> 26081714 Rel. 32981 [refused the local connection on TCP port 20001](https://github.com/dkwolf1/ha-deco/issues/37).
+> If your Deco refuses this connection, Wi-Fi optimization and the Guest and
+> IoT Wi-Fi switches cannot be enabled. Regular HTTPS polling still worked on
+> the reported setup. Support on other AP-mode setups has not been established.
+
 <a name="experimental-wi-fi-switches-v420-beta2"></a>
 
 ## Experimental Wi-Fi switches
