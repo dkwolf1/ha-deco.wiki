@@ -73,6 +73,27 @@ See [setup and limitations](Configuration#experimental-wi-fi-switches).
 
 Since v3.15.0, polling switches use entry-specific unique IDs. The legacy registry entry is migrated for its owning entry so its entity ID is retained.
 
+### Reboot buttons (v4.3.0)
+
+Both buttons are disabled by default. Go to **Settings > Devices & services >
+Entities**, show disabled entities, and enable the buttons you need. Open the
+Deco device page and find them under **Configuration**.
+
+- **Reboot Deco** targets only the selected Deco.
+- **Reboot mesh** is on the main Deco of a multi-node entry. It targets all
+  online nodes in that entry and is unavailable when fewer than two are online.
+  It cannot reboot nodes from another config entry.
+
+Only a signed-in Home Assistant administrator can use the buttons. The first
+press states how many nodes will restart. Press the same button again within
+30 seconds with the same administrator account to confirm. If the target list
+changes, confirm again. The network may temporarily disconnect.
+
+If the command is not confirmed, it might already have reached the Deco.
+Wait for reconnection before trying again. The integration checks status
+afterward but does not automatically repeat the reboot.
+The [existing reboot action](#reboot-deco-nodes) remains available.
+
 ### Client access (experimental)
 
 Available in v4.0.0 and later on supported firmware. Tested on the Deco X50;

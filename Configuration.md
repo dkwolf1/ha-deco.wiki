@@ -65,6 +65,8 @@ Canceling the confirmation leaves the saved settings unchanged.
 > If your Deco refuses this connection, Wi-Fi optimization and the Guest and
 > IoT Wi-Fi switches cannot be enabled. Regular HTTPS polling still worked on
 > the reported setup. Support on other AP-mode setups has not been established.
+> Since v4.3.0, the integration reports an explicit error when the Deco
+> refuses this connection.
 
 <a name="experimental-wi-fi-switches-v420-beta2"></a>
 
