@@ -41,8 +41,9 @@ Available since v4.2.0. The feature is experimental and off by default.
 To turn it off again, disable the experimental Wi-Fi option for that Deco entry.
 Regular polling and read-only Wi-Fi status sensors continue to work separately.
 Live scanning and optimization were tested on the Deco X50 (hardware 1.0,
-firmware 1.11.1 Build 26081714 Rel. 32981). A community member also reported
-successful optimization on a [Deco XE75 mesh running 1.5.0 and 1.5.1](https://github.com/dkwolf1/ha-deco/discussions/29).
+firmware 1.11.1 Build 26081714 Rel. 32981). Community members also reported
+successful manual optimization on both a mixed Deco XE75 mesh and a Deco XE75 Pro.
+See the [reported hardware and firmware](Supported-Devices-and-Firmware#experimental-wi-fi-controls).
 Support is not guaranteed on any other model, hardware revision, or firmware.
 
 1. As a Home Assistant administrator, open **Settings > Devices & services > TP-Link Deco** and open the options for your Deco entry.
@@ -53,7 +54,27 @@ Support is not guaranteed on any other model, hardware revision, or firmware.
 
 A scan acknowledgement does not by itself prove that a complete scan was
 observed. The advice is a Deco verdict, not a list of neighboring networks.
-There is no automatic background optimization.
+There is no automatic background optimization unless you explicitly enable and
+configure your own automation.
+
+### Wi-Fi scan and optimization automations
+
+Since v4.4.0, Home Assistant automations can use `tplink_deco.scan_wifi` and
+`tplink_deco.optimize_wifi`. In the Deco entry options, first configure
+experimental Wi-Fi controls, then enable **Allow Wi-Fi scans and optimization via
+automations**. Leave it off to use only the manual buttons.
+
+Use the [automation example](https://github.com/dkwolf1/ha-deco#schedule-wi-fi-scans-and-optimization)
+or build it in the automation editor: choose the same Deco entry in both
+actions, save the scan response in a variable, and continue only if it returns
+`can_optimize: true`. Pass its short-lived, one-time `scan_id` to the optimization
+action. Without an observed completed scan and a recommendation, do not optimize.
+
+**Warning:** An opted-in automation can change channels and briefly disconnect
+devices without a second confirmation. Consider testing a scan-only automation
+first. The manual optimization button still requires a second press from the
+same administrator within 30 seconds. Do not mix manual and automated scans in
+the same run: a new scan invalidates the previous scan ID.
 
 If a key changes unexpectedly, do not accept it. Verify the address and reason
 for the change first. After an intentional replacement or reset, use
@@ -84,7 +105,7 @@ Both switches were tested on a Deco X50 (hardware 1.0, firmware 1.11.1 Build
 26081714 Rel. 32981). Guest Wi-Fi controls the two tested guest bands together.
 For IoT Wi-Fi, keep the app set to **2.4 GHz only**. The switch does not change
 the selected bands or security and will not write if 5 GHz IoT is active.
-The XE75 optimization report does not cover these switches.
+The XE75 and XE75 Pro optimization reports do not cover these switches.
 
 > **Security warning (including Deco X50):** The Deco IoT network is a separate
 > Wi-Fi name (SSID), not a separate IP subnet or VLAN. Turning on the IoT Wi-Fi

@@ -51,6 +51,10 @@ sessions. See [Client Renaming](Entities-and-Actions#client-renaming-experimenta
 | --- | --- | --- | --- |
 | Deco X50, hardware 1.0, firmware 1.11.1 Build 26081714 Rel. 32981 | Maintainer tested | Maintainer tested on 2.4 and 5 GHz together | Maintainer tested on 2.4 GHz only |
 | Deco XE75 mixed mesh: 3 x hardware V1.0 (including the main Deco), firmware 1.5.1 Build 26090212 Rel. 23251; 1 x hardware V3.0, firmware 1.5.0 Build 20260603 Rel. 14401 | [Community tested on this mixed mesh](https://github.com/dkwolf1/ha-deco/discussions/29#discussioncomment-19932364) | Not tested | Not tested |
+| Deco XE75 Pro, firmware 1.50.0 Rel 15804 (as reported); hardware revision not provided | [Community tested by @iceman73](https://github.com/dkwolf1/ha-deco/discussions/29) | Not tested | Not tested |
+
+The XE75 reports cover manual optimization only. They do not confirm the v4.4.0
+automation actions or support on other firmware.
 
 These optional features are off by default. Support is not guaranteed on other
 models, hardware revisions, or firmware builds. See

@@ -54,7 +54,11 @@ optional switches introduced in v4.2.0 are separate entities.
 
 Under **Diagnostics**, supported firmware can expose per-band channel and
 channel width (MHz). The optional Wi-Fi advice sensor shows the Deco's verdict
-after an on-demand request. See [Experimental Wi-Fi optimization](Configuration#experimental-wi-fi-optimization) for setup and [Supported Devices and Firmware](Supported-Devices-and-Firmware#experimental-wi-fi-controls) for the X50 and XE75 test results.
+after an on-demand request. See [Experimental Wi-Fi optimization](Configuration#experimental-wi-fi-optimization) for setup and [Supported Devices and Firmware](Supported-Devices-and-Firmware#experimental-wi-fi-controls) for the X50, XE75, and XE75 Pro test results.
+
+For automations, use `tplink_deco.scan_wifi` and `tplink_deco.optimize_wifi`
+instead of calling the manual buttons. Both require opt-in per Deco entry.
+See [Wi-Fi scan and optimization automations](Configuration#wifi-scan-and-optimization-automations).
 
 ## Controls
 
