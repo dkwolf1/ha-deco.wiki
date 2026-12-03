@@ -16,9 +16,12 @@ One tracker is created for each known client. Attributes can include:
 - connection type and network interface
 - current upload and download rate
 - connected Deco name and identifier
-- last activity
 
-When a client disconnects, its last descriptive attributes are retained while upload and download rates return to zero.
+Last descriptive attributes can be retained after a client disconnects.
+The disconnected client's rate is excluded from throughput totals. Since
+v4.4.0, if per-node replies disagree, an online Wi-Fi report wins over a
+competing wired report. If equally plausible replies point to different nodes,
+the tracker does not report a specific connected Deco.
 
 ## Sensors
 
@@ -37,7 +40,9 @@ Depending on available data, the integration creates:
 - client timeout count and query mode
 - last Deco and client errors
 
-Most technical sensors appear in the device's **Diagnostics** section.
+Most technical sensors appear in the device's **Diagnostics** section. Many
+diagnostic entities are disabled by default; enable the ones you need in the
+entity registry.
 
 ## Binary sensors
 
@@ -139,6 +144,22 @@ Entity IDs do not change.
 
 ## Actions
 
+### Scan and optimize Wi-Fi (v4.4.0)
+
+| Action | Required data | Optional response |
+| --- | --- | --- |
+| `tplink_deco.scan_wifi` | `config_entry_id` | `outcome`, `advice` and `acknowledged` when available, plus `can_optimize`. A `scan_id` is returned only when optimization can proceed. |
+| `tplink_deco.optimize_wifi` | Same `config_entry_id` and a fresh `scan_id` | `outcome`, `advice`, and `acknowledged` when available. |
+
+Both require the experimental Wi-Fi controls and the automation opt-in for
+that Deco entry. Direct calls from a signed-in user require an administrator.
+These actions are separate from the manual buttons. In scripts and
+automations, capture the scan response with `response_variable` and stop
+unless `can_optimize` is true. The scan ID expires after five minutes, is valid
+for one use, and is invalidated by a new scan. Wi-Fi can briefly disconnect
+during optimization. See the [setup guide](Configuration#wifi-scan-and-optimization-automations)
+and [YAML example](https://github.com/dkwolf1/ha-deco#schedule-wi-fi-scans-and-optimization).
+
 ### Set client blocked (experimental)
 
 In **Developer tools > Actions**, administrators can call
@@ -175,6 +196,9 @@ Replace the example MAC with the connected client's MAC. Select the Deco entry
 before retrying.
 
 ### Pause and resume polling
+
+These legacy actions do not accept a config entry target. Use the individual
+**Polling** switch when you need to target one entry in a multi-entry setup.
 
 ```yaml
 action: tplink_deco.pause_polling
