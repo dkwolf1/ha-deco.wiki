@@ -23,6 +23,31 @@ v4.4.0, if per-node replies disagree, an online Wi-Fi report wins over a
 competing wired report. If equally plausible replies point to different nodes,
 the tracker does not report a specific connected Deco.
 
+### Notify when a client tracker is created
+
+To notify when Home Assistant registers a new Deco tracker, use the
+`entity_registry_updated` event. This fires when the entity is created, not
+every time a client connects or roams. Replace the example notify action
+with your own.
+
+```yaml
+alias: Notify about a new Deco tracker
+triggers:
+  - trigger: event
+    event_type: entity_registry_updated
+    event_data:
+      action: create
+conditions:
+  - condition: template
+    value_template: >-
+      {% set id = trigger.event.data.entity_id %}
+      {{ id.startswith('device_tracker.') and id in integration_entities('tplink_deco') }}
+actions:
+  - action: notify.mobile_app_phone
+    data:
+      message: "New Deco tracker: {{ trigger.event.data.entity_id }}"
+```
+
 ## Sensors
 
 Depending on available data, the integration creates:

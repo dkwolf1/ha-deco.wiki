@@ -10,9 +10,11 @@ The integration connects to the **local Deco web administration interface** and 
 
 1. Read [[Installation]] before adding the integration.
 2. Use the **Deco owner password** with username `admin`. Manager credentials do not work.
-3. Enter the complete local web address, including `http://` or `https://`.
-4. If the Deco uses a self-signed HTTPS certificate, disable **Verify SSL certificate is valid**.
-5. Review [[Configuration]] before changing polling or timeout settings.
+3. Choose HTTPS or legacy HTTP and enter the matching local Deco address.
+4. For a self-signed HTTPS certificate, use a
+   [verified certificate fingerprint](Configuration#https-certificate-fingerprint).
+5. Use the [settings menu](Configuration#open-the-integration-options) for
+   polling, client controls, Wi-Fi and syslog.
 
 ## Optional Lovelace dashboard card
 

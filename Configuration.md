@@ -1,8 +1,39 @@
 # Configuration
 
-Configuration and reconfiguration are performed from **Settings > Devices & services > TP-Link Deco**.
+Since v4.5.0, new installations use a short setup wizard and existing entries
+have a settings menu under **Settings > Devices & services > TP-Link Deco**.
+
+## Open the integration options
+
+For an existing installation, open **Settings > Devices & services >
+TP-Link Deco** and choose the options for your mesh. Select **Connection and
+security**, **Polling and presence**, **Clients and device names**, **Wi-Fi**,
+or **Logs**. After editing, choose **Save changes** or **Back without saving**
+in the confirmation menu. Saving only updates the selected section.
+
+| Menu section | Guide |
+| --- | --- |
+| Connection and security | [HTTP, HTTPS and certificates](#connection-settings) |
+| Polling and presence | [Polling intervals, presence and timeouts](#polling-settings) |
+| Clients and device names | [Trackers and names](#device-and-entity-settings), [blocking](#show-experimental-client-blocking-controls), [renaming](#show-experimental-client-renaming-controls) |
+| Wi-Fi | [Optional controls](#experimental-wi-fi-optimization), [Guest and IoT switches](#experimental-wi-fi-switches), [automations](#wifi-scan-and-optimization-automations) |
+| Logs | [Set up a syslog receiver](Syslog#configure-the-entry) or [download one log](Entities-and-Actions#download-the-deco-system-log) |
+
+The new installation wizard only asks for the connection and basic polling
+settings. You can show advanced polling during setup or change it later. The
+Wi-Fi owner account and SSH settings appear only when enabling experimental
+Wi-Fi controls; receiver fields appear only when enabling syslog.
 
 ## Connection settings
+
+Choose **HTTPS (encrypted)** or **HTTP (legacy)** first. Only the HTTPS form
+offers certificate choices. A connection that stays on HTTP is not encrypted.
+For an existing entry, the menu shows the stored connection method and labels
+the other choice as a switch. Opening it does not change anything, and its
+address starts blank. The confirmation shows the saved and proposed methods
+and whether the HTTPS fingerprint will be retained, replaced, or removed.
+If you change nothing, the review shows **No changes** and has no save button.
+No reinstall, reset, or re-enrollment is required for an existing connection.
 
 ### Host
 
@@ -27,17 +58,49 @@ Do not enter the Deco cloud address, an app-only address, or the IP address of a
 
 Manager credentials do not work. Leading or trailing characters introduced by copy and paste can also cause `invalid_auth`.
 
-### Verify SSL certificate is valid
+<a name="verify-ssl-certificate-is-valid"></a>
 
-Leave this enabled only when the Deco presents a certificate trusted by Home Assistant. Disable it when the browser reports a self-signed or untrusted local certificate.
+### Standard HTTPS verification
 
-Disabling verification does not change HTTPS encryption. It disables validation of the certificate's trust chain, which is commonly required for local router certificates.
+Use standard verification when Home Assistant trusts the certificate and the
+address matches it. For self-signed HTTPS, pin an independently verified
+fingerprint. Existing entries already using unverified HTTPS can keep that
+mode; it encrypts traffic but does not verify the identity of the router.
+
+### HTTPS certificate fingerprint
+
+For a self-signed certificate, use an independently verified SHA-256 pin rather
+than leaving HTTPS unverified. Enter the direct HTTPS address of the main Deco.
+Choose whether to retrieve the fingerprint or enter one you have verified.
+
+1. Select **HTTPS** and choose **Retrieve HTTPS fingerprint** or **Enter HTTPS
+   fingerprint manually**.
+2. Compare the full SHA-256 value with one obtained from a trusted copy of the
+   Deco server certificate. The manual field accepts 64 hexadecimal characters
+   with or without colons.
+3. Confirm the fingerprint. The integration tests the pinned connection before
+   saving. For an existing entry, review the proposal and select **Save changes**.
+
+Retrieval only opens a TLS connection and does not send an HTTP request or
+credentials. The confirmation shows the saved and retrieved fingerprints and
+whether confirming will replace the old pin. Independently verify the retrieved
+fingerprint before trusting it; first-use retrieval alone does not establish
+the identity of the router. Once confirmed, the integration checks the pin
+instead of the normal certificate authority and hostname checks. A mismatch
+stops the connection before login.
+
+To clear the pin, choose standard HTTPS verification or legacy HTTP, confirm
+pin removal, and save. These are explicit choices; a failed pin check never
+falls back to HTTP. If a changed certificate is genuine, independently verify
+its replacement before confirming it. The HTTPS fingerprint is separate from
+the SSH fingerprint used for experimental Wi-Fi controls.
 
 <a name="experimental-wi-fi-optimization-v420-beta1"></a>
 
 ## Experimental Wi-Fi optimization
 
 Available since v4.2.0. The feature is experimental and off by default.
+Open the **Wi-Fi** section of the entry's settings to configure it.
 To turn it off again, disable the experimental Wi-Fi option for that Deco entry.
 Regular polling and read-only Wi-Fi status sensors continue to work separately.
 Live scanning and optimization were tested on the Deco X50 (hardware 1.0,
@@ -56,6 +119,8 @@ A scan acknowledgement does not by itself prove that a complete scan was
 observed. The advice is a Deco verdict, not a list of neighboring networks.
 There is no automatic background optimization unless you explicitly enable and
 configure your own automation.
+
+<a name="wifi-scan-and-optimization-automations"></a>
 
 ### Wi-Fi scan and optimization automations
 

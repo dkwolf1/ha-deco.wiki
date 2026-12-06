@@ -10,15 +10,20 @@ Yes, but use a separate manager account for daily app access. Logging in as the 
 
 ## Should I use HTTP or HTTPS?
 
-Use the exact address that opens the main Deco web interface. Include the scheme. When HTTPS uses a self-signed certificate, disable certificate verification in the integration form.
+Prefer HTTPS when the Deco supports it. Choose the protocol in
+**Connection and security**, then enter the matching address. For a
+self-signed certificate, use a [verified fingerprint](Configuration#https-certificate-fingerprint).
 
 ## Is disabling SSL verification safe?
 
-Traffic remains encrypted, but Home Assistant no longer verifies that the certificate was issued by a trusted authority. This is commonly necessary for self-signed certificates on local routers. Only connect to the expected local Deco address on a trusted network.
+Unverified HTTPS is encrypted but does not verify the identity of the Deco.
+Use standard certificate verification or an independently verified fingerprint instead.
 
 ## Can the integration enable or disable WiFi networks?
 
-No. WiFi status is read-only because local write endpoints are not reliable across models and firmware versions.
+The Wi-Fi status sensors are read-only. On supported firmware the separate
+[Guest and IoT Wi-Fi switches](Configuration#experimental-wi-fi-switches)
+can turn those networks on or off. They are optional and disabled by default.
 
 ## Why do I see devices from another integration?
 
@@ -58,7 +63,8 @@ Under `<config>/tplink_deco_logs`. The router log is not automatically redacted.
 
 ## Can I send logs to a syslog server?
 
-Yes, since v3.15.0. Enable forwarding in the entry's integration options and configure the receiver host, port and UDP/TCP protocol. It is off by default. See [[Syslog]].
+Yes. Open **Logs**, enable syslog forwarding, and configure the receiver host,
+port and UDP/TCP protocol. It is off by default. See [[Syslog]].
 
 ## Is syslog a complete log archive?
 

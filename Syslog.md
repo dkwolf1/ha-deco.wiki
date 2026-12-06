@@ -14,7 +14,9 @@ Forwarding is **off by default** and configured independently for each Deco inte
 
 ## Configure the entry
 
-Open **Settings > Devices & services > TP-Link Deco**, then the entry's options.
+Open **Settings > Devices & services > TP-Link Deco**, then the entry's
+options and select **Logs**. The receiver fields appear after you enable
+syslog forwarding and continue. Review and save the proposed settings.
 
 | Setting                                        | Example or default                                  |
 | ---------------------------------------------- | --------------------------------------------------- |

@@ -59,22 +59,16 @@ Both repositories use the same integration domain and the same `custom_component
 1. Open **Settings > Devices & services**.
 2. Select **Add integration**.
 3. Search for **TP-Link Deco**.
-4. Enter the local web address of the main Deco, for example:
-
-   ```text
-   http://192.168.68.1
-   ```
-
-   or:
-
-   ```text
-   https://192.168.68.1
-   ```
-
-5. Leave the username as `admin`.
-6. Enter the Deco owner password.
-7. Disable **Verify SSL certificate is valid** when the browser warns that the Deco certificate is self-signed.
-8. Submit the form.
+4. Choose **HTTPS (encrypted)** or **HTTP (legacy)** and enter the main Deco's
+   matching address, for example `https://192.168.68.1` or `http://192.168.68.1`.
+5. Leave the username as `admin` and enter the Deco owner password.
+6. For HTTPS, use standard certificate verification or follow the
+   [HTTPS fingerprint guide](Configuration#https-certificate-fingerprint) for a
+   self-signed certificate. The HTTP form has no certificate controls.
+7. Once connected, select the client polling interval and the default for new
+   client trackers. Open advanced polling only to change the additional defaults.
+8. Finish setup. To enable optional features later, use the
+   [integration settings menu](Configuration#open-the-integration-options).
 
 ## Recommended account arrangement
 
@@ -105,6 +99,8 @@ Back up Home Assistant before updating. Use the current stable release unless a 
 - For manual updates, back up the old integration folder and replace all files with the complete folder from the same release, including new Python modules and translations. Fully restart Home Assistant afterward.
 - Do not delete the configured integration, its devices, or registry files merely to update the code.
 - Verify the loaded version on the integration page. A reload alone does not replace already-imported Python modules.
+- If an open browser session still shows a technical field name or a translation
+  error after the restart, close the settings dialog and refresh the browser.
 
 Updating an existing installation of `dkwolf1/ha-deco` from v4.0.0 to v4.1.0 does not require migrating configuration or recreating entities. [Client renaming controls](Entities-and-Actions#client-renaming-experimental) are off by default, and existing blocking settings are preserved. This is separate from [switching from the original repository](#switching-from-the-original-repository).
 

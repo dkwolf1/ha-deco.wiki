@@ -8,7 +8,7 @@ Start by updating the integration, restarting Home Assistant, and confirming the
 | ------------------------------------------ | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | Integration is not found                   | Incorrect manual directory or no restart                                | Verify `custom_components/tplink_deco/manifest.json` and restart Home Assistant                                 |
 | `Cannot connect to host`                   | Wrong IP, missing scheme, wrong protocol, routing, or firewall          | Open the same full `http://` or `https://` address in a browser and use the main Deco address                   |
-| `CERTIFICATE_VERIFY_FAILED`                | Self-signed local HTTPS certificate                                     | Disable **Verify SSL certificate is valid**                                                                     |
+| `CERTIFICATE_VERIFY_FAILED`                | Home Assistant does not trust the HTTPS certificate                      | Use an independently verified [HTTPS fingerprint](Configuration#https-certificate-fingerprint) for a self-signed certificate |
 | `invalid_auth`, `-5003`, or login rejected | Manager credentials, wrong owner password, copy/paste error, or lockout | Use username `admin`, the owner password, and sign out owner sessions                                           |
 | HTTP 401 or 403 after login                | Stale or displaced owner session                                        | Update the integration, close owner app/browser sessions, reload, and capture the retry sequence if it persists |
 | Repeated timeouts                          | Slow or overloaded Deco firmware                                        | Reboot the mesh, increase timeout cautiously, increase polling interval, and inspect diagnostics                |
@@ -25,12 +25,20 @@ Check, in order:
 
 1. Use the main Deco's exact local web address, including the scheme.
 2. Use username `admin` and the owner password.
-3. Disable SSL verification for a self-signed certificate.
+3. For self-signed HTTPS, verify and store the
+   [certificate fingerprint](Configuration#https-certificate-fingerprint).
 4. Confirm the password works in a private browser window.
 5. Sign out the owner account from the mobile app and other browser sessions.
 6. Restart Home Assistant and reproduce once with debug logging.
 
 If the log says `unexpected character, expected a JSON value`, the selected address may be returning an HTML page, redirect, proxy page, or other non-API response. Verify the final browser URL and protocol.
+
+## HTTPS fingerprint mismatch
+
+The integration refuses to log in. Check that the HTTPS address still points
+to your main Deco and that the certificate was intentionally replaced. Verify
+the new fingerprint through a trusted method before saving it in
+**Connection and security**. Do not switch to HTTP merely to clear the error.
 
 ## Authentication and session conflicts
 

@@ -80,7 +80,8 @@ An unlisted model may still work when its local web interface uses a supported p
 2. Confirm local web access.
 3. Try the correct HTTP or HTTPS address.
 4. Use owner credentials and username `admin`.
-5. Disable SSL verification for a self-signed certificate.
+5. If the Deco uses a self-signed HTTPS certificate, follow the
+   [HTTPS fingerprint guide](Configuration#https-certificate-fingerprint).
 6. Provide diagnostics and sanitized debug logs.
 
 Avoid claiming that an entire model family is incompatible until the exact main-node model, hardware revision, and firmware are known. Mixed meshes use the main Deco's web API behavior.
