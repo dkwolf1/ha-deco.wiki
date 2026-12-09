@@ -15,6 +15,8 @@ The integration connects to the **local Deco web administration interface** and 
    [verified certificate fingerprint](Configuration#https-certificate-fingerprint).
 5. Use the [settings menu](Configuration#open-the-integration-options) for
    polling, client controls, Wi-Fi and syslog.
+6. To troubleshoot a slow or unresponsive node, run a
+   [Mesh Health Check](Entities-and-Actions#mesh-health-check).
 
 ## Optional Lovelace dashboard card
 

@@ -64,6 +64,7 @@ Depending on available data, the integration creates:
 - last successful update timestamps
 - client timeout count and query mode
 - last Deco and client errors
+- last mesh check timestamp and per-node results (v4.6.0)
 
 Most technical sensors appear in the device's **Diagnostics** section. Many
 diagnostic entities are disabled by default; enable the ones you need in the
@@ -95,6 +96,7 @@ See [Wi-Fi scan and optimization automations](Configuration#wifi-scan-and-optimi
 - `switch.deco_polling` - pause or resume polling for one config entry
 - `select.polling_interval` - select 10, 30, 60, or 120 seconds
 - `button.refresh_deco_status` - refresh nodes and topology immediately
+- **Check mesh health** - run a manual reachability check for one mesh (v4.6.0)
 
 Entity IDs can differ when Home Assistant resolves naming conflicts. Use the entity registry instead of assuming an exact entity ID.
 
@@ -106,6 +108,26 @@ under **Configuration** when enabled. The **Guest Wi-Fi** and
 See [setup and limitations](Configuration#experimental-wi-fi-switches).
 
 Since v3.15.0, polling switches use entry-specific unique IDs. The legacy registry entry is migrated for its owning entry so its entity ID is retained.
+
+### Mesh Health Check
+
+On the main Deco's device page, choose **Controls > Check mesh health**. Home
+Assistant sends five ICMP requests to the last known address of each known Deco
+in that mesh. Under **Diagnostics**, open **Last mesh check** and view its
+attributes for the total, replies, and per-node details. This is separate from
+the normal Deco status and does not change any network settings.
+
+| Result | What it means |
+| --- | --- |
+| Replies | How many requests got an answer. One missed reply is a snapshot, not proof of a fault. |
+| Average response time | Round-trip time in milliseconds, averaged over the replies that arrived. It does not measure internet speed. |
+| Connection | The last reported LAN (Ethernet) or Wi-Fi bands. Two bands means both were reported, not that the ping used both. The main Deco does not normally report a backhaul. |
+| No reply | Home Assistant sent the requests but received no answer. This does not prove that the Deco is offline. |
+| No address / probe unavailable | Home Assistant had no usable address, or could not perform the measurement. Neither means packet loss. |
+
+The [mesh health action](#check-deco-mesh-health) returns the same report. The
+button and action were tested on a mixed X50/M4R mesh, including with a satellite
+disconnected. Some setups may block ICMP or not report the connection type.
 
 ### Reboot buttons (v4.3.0)
 
@@ -168,6 +190,22 @@ Home Assistant can pick up the changed display name during normal polling.
 Entity IDs do not change.
 
 ## Actions
+
+### Check Deco mesh health
+
+```yaml
+action: tplink_deco.check_mesh_health
+data:
+  config_entry_id: YOUR_DECO_CONFIG_ENTRY_ID
+response_variable: deco_mesh
+```
+
+Omit `config_entry_id` only when there is one loaded Deco entry. The response
+includes `checked_at`, `nodes_total`, `nodes_responding`, and `nodes`.
+Each node includes a `connections` list (empty when unknown), the original
+`backhaul` when reported, and a status. Packet counts and response time are
+available when the probe ran; response time is null if there were no replies.
+The action returns `running` if a check for that mesh is already in progress.
 
 ### Scan and optimize Wi-Fi (v4.4.0)
 
