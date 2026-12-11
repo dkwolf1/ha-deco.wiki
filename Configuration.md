@@ -64,8 +64,8 @@ Manager credentials do not work. Leading or trailing characters introduced by co
 
 Use standard verification when Home Assistant trusts the certificate and the
 address matches it. For self-signed HTTPS, pin an independently verified
-fingerprint. Existing entries already using unverified HTTPS can keep that
-mode; it encrypts traffic but does not verify the identity of the router.
+fingerprint. If neither is practical, see
+[HTTPS without certificate verification](#https-without-certificate-verification).
 
 ### HTTPS certificate fingerprint
 
@@ -89,11 +89,30 @@ the identity of the router. Once confirmed, the integration checks the pin
 instead of the normal certificate authority and hostname checks. A mismatch
 stops the connection before login.
 
-To clear the pin, choose standard HTTPS verification or legacy HTTP, confirm
-pin removal, and save. These are explicit choices; a failed pin check never
-falls back to HTTP. If a changed certificate is genuine, independently verify
+To clear the pin, choose another connection method, confirm the applicable
+warning, and save. A failed pin check never falls back to HTTP or unverified
+HTTPS. If a changed certificate is genuine, independently verify
 its replacement before confirming it. The HTTPS fingerprint is separate from
 the SSH fingerprint used for experimental Wi-Fi controls.
+
+### HTTPS without certificate verification
+
+Available from v4.6.1. Use this only on a trusted local network when standard
+certificate verification and a stable fingerprint are impractical. HTTPS
+encrypts traffic, but without verification Home Assistant cannot confirm that
+it is talking to your Deco.
+
+1. Open the integration options and choose **Connection and security > HTTPS**.
+   Keep the main Deco's direct HTTPS address.
+2. Select **No certificate verification (less secure)** and confirm the warning.
+   Home Assistant does not attempt login in this mode before you confirm.
+3. Review the change and select **Save changes**. An existing fingerprint is
+   removed only on save; **Back without saving** keeps it.
+
+Existing entries are not switched automatically. You can later select standard
+verification or set an independently verified fingerprint again without
+removing the integration. On one BE65 in AP mode, polling continued through
+a certificate replacement with this option enabled; see [issue #49](https://github.com/dkwolf1/ha-deco/issues/49#issuecomment-7613183416).
 
 <a name="experimental-wi-fi-optimization-v420-beta1"></a>
 

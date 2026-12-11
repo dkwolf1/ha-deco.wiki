@@ -65,6 +65,8 @@ Both repositories use the same integration domain and the same `custom_component
 6. For HTTPS, use standard certificate verification or follow the
    [HTTPS fingerprint guide](Configuration#https-certificate-fingerprint) for a
    self-signed certificate. The HTTP form has no certificate controls.
+   If neither HTTPS verification method is practical, see the
+   [unverified HTTPS option and its risks](Configuration#https-without-certificate-verification).
 7. Once connected, select the client polling interval and the default for new
    client trackers. Open advanced polling only to change the additional defaults.
 8. Finish setup. To enable optional features later, use the

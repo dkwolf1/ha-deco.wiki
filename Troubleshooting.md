@@ -39,6 +39,10 @@ The integration refuses to log in. Check that the HTTPS address still points
 to your main Deco and that the certificate was intentionally replaced. Verify
 the new fingerprint through a trusted method before saving it in
 **Connection and security**. Do not switch to HTTP merely to clear the error.
+If the Deco repeatedly regenerates a self-signed certificate, see
+[HTTPS without certificate verification](Configuration#https-without-certificate-verification)
+for the optional trade-off. The integration never changes verification modes
+automatically.
 
 ## Authentication and session conflicts
 
