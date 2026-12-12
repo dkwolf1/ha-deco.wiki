@@ -260,8 +260,10 @@ before retrying.
 
 ### Pause and resume polling
 
-These legacy actions do not accept a config entry target. Use the individual
-**Polling** switch when you need to target one entry in a multi-entry setup.
+Since v4.6.2, these actions target one loaded Deco mesh. With one mesh you can
+omit `config_entry_id`. With more than one, select the Deco entry in the
+action editor or set the ID explicitly in YAML. The **Polling** switch still
+controls its own entry.
 
 ```yaml
 action: tplink_deco.pause_polling
@@ -269,6 +271,8 @@ action: tplink_deco.pause_polling
 
 ```yaml
 action: tplink_deco.resume_polling
+data:
+  config_entry_id: YOUR_DECO_CONFIG_ENTRY_ID
 ```
 
 ### Reboot Deco nodes
@@ -280,7 +284,10 @@ data:
     - 0123456789abcdef0123456789abcdef
 ```
 
-Select actual Deco devices, not client devices.
+Select actual Deco nodes, not client devices. Since v4.6.2, all selected nodes
+in a single action call must belong to the same loaded mesh. To restart nodes
+in separate meshes, use a separate action call for each mesh. This does not
+change the behavior of the device-page reboot buttons.
 
 ### Download the Deco system log
 
