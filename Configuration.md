@@ -8,7 +8,7 @@ have a settings menu under **Settings > Devices & services > TP-Link Deco**.
 For an existing installation, open **Settings > Devices & services >
 TP-Link Deco** and choose the options for your mesh. Select **Connection and
 security**, **Polling and presence**, **Clients and device names**, **Wi-Fi**,
-or **Logs**. After editing, choose **Save changes** or **Back without saving**
+**Mesh topology**, or **Logs**. After editing, choose **Save changes** or **Back without saving**
 in the confirmation menu. Saving only updates the selected section.
 
 | Menu section | Guide |
@@ -17,12 +17,34 @@ in the confirmation menu. Saving only updates the selected section.
 | Polling and presence | [Polling intervals, presence and timeouts](#polling-settings) |
 | Clients and device names | [Trackers and names](#device-and-entity-settings), [blocking](#show-experimental-client-blocking-controls), [renaming](#show-experimental-client-renaming-controls) |
 | Wi-Fi | [Optional controls](#experimental-wi-fi-optimization), [Guest and IoT switches](#experimental-wi-fi-switches), [automations](#wifi-scan-and-optimization-automations) |
+| Mesh topology | [Manually select or remove an Ethernet uplink](#mesh-topology) |
 | Logs | [Set up a syslog receiver](Syslog#configure-the-entry) or [download one log](Entities-and-Actions#download-the-deco-system-log) |
 
-The new installation wizard only asks for the connection and basic polling
-settings. You can show advanced polling during setup or change it later. The
+The new installation wizard asks for the connection and basic polling settings.
+You can show advanced polling during setup or change it later. Since v4.6.3,
+setup also offers optional mesh topology settings when a wired satellite has no
+reported uplink. The
 Wi-Fi owner account and SSH settings appear only when enabling experimental
 Wi-Fi controls; receiver fields appear only when enabling syslog.
+
+## Mesh topology
+
+Since **v4.6.3**, you can choose an upstream Deco for a wired satellite whose
+uplink is unknown. This setting changes the displayed topology only; it does not
+change the Deco configuration or the network.
+
+1. During setup, choose **Set Ethernet uplink** when offered. For an existing
+   integration, open the correct mesh's options and choose **Mesh topology**.
+2. Select the wired satellite, then the upstream Deco in that same mesh. Leave
+   it unset if the path is unknown or both nodes connect to a shared switch with
+   no clear upstream Deco.
+3. In the integration options, select **Save changes** to apply the choice.
+   To remove it later, select the same satellite and enable **Remove saved uplink**.
+
+A link reported by the Deco always takes priority. A manual link is not used
+if the satellite is on Wi-Fi, either endpoint is offline, or the link would
+create a loop. The existing [Deco Lovelace card](https://github.com/dkwolf1/ha-tplink-card)
+can show the link without a card update.
 
 ## Connection settings
 

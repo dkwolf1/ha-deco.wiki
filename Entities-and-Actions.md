@@ -8,6 +8,12 @@ Entity availability depends on model, firmware, reported data, and whether optio
 
 One tracker is created for each discovered Deco node. Attributes can include model, hardware and firmware versions, online state, connection type, BSSIDs, backhaul information, signal data, and parent Deco information.
 
+When an upstream Deco is known, the tracker exposes `deco_mac` and
+`deco_device`. Since v4.6.3, `uplink_source` is `reported` for an
+automatically resolved link or `manual` for a configured Ethernet fallback.
+When no link is known, these attributes are omitted; the tracker can still
+report Ethernet and be online. See [Mesh topology](Configuration#mesh-topology).
+
 ### Client trackers
 
 One tracker is created for each known client. Attributes can include:

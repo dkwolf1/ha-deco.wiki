@@ -101,6 +101,19 @@ Some X20 firmware has been reported to briefly interrupt wireless backhaul while
 
 An X50 V1.2 case on firmware `1.4.5 Build 20240828 Rel. 84587` returned an incorrect client list in both the app and Home Assistant. TP-Link beta firmware `1.8.5 Build 26082813 Rel. 27740` corrected the router-side issue. Availability of that firmware may vary by region.
 
+## Ethernet satellite is online but has no topology line
+
+Ethernet tells you how a satellite is connected, not which Deco is upstream.
+If the integration cannot resolve an upstream Deco, the card can show
+**Ethernet** and **Online** without drawing a line. Since v4.6.3, you can
+[choose an upstream Deco](Configuration#mesh-topology) in the integration
+options when you know the link. You do not need to update the Lovelace card.
+
+If a saved manual link is not used, check that the satellite still reports
+Ethernet, the selected peer is online, and the choice would not create a loop.
+A reported link always wins. In **Developer Tools > States**, check the
+satellite's Deco tracker for `deco_device` and `uplink_source`.
+
 ## Trackers become unavailable after one node fails
 
 Update first. Current releases handle per-node client failures independently, preserve known state for failed nodes, and use bounded global fallback behavior. If all trackers still become unavailable, provide diagnostics and logs showing the first failing node request.
