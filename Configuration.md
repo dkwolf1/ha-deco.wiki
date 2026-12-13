@@ -170,17 +170,113 @@ Since v4.4.0, Home Assistant automations can use `tplink_deco.scan_wifi` and
 experimental Wi-Fi controls, then enable **Allow Wi-Fi scans and optimization via
 automations**. Leave it off to use only the manual buttons.
 
-Use the [automation example](https://github.com/dkwolf1/ha-deco#schedule-wi-fi-scans-and-optimization)
-or build it in the automation editor: choose the same Deco entry in both
-actions, save the scan response in a variable, and continue only if it returns
-`can_optimize: true`. Pass its short-lived, one-time `scan_id` to the optimization
-action. Without an observed completed scan and a recommendation, do not optimize.
+Choose the same Deco entry in both actions. Continue only when the scan returns
+`can_optimize: true`, then pass its short-lived, one-time `scan_id` to the
+optimization action. If the Deco does not confirm the scan or does not recommend
+optimization, stop without making changes.
 
 **Warning:** An opted-in automation can change channels and briefly disconnect
 devices without a second confirmation. Consider testing a scan-only automation
 first. The manual optimization button still requires a second press from the
 same administrator within 30 seconds. Do not mix manual and automated scans in
 the same run: a new scan invalidates the previous scan ID.
+
+#### Import the Wi-Fi optimization blueprint
+
+[Import the blueprint in Home Assistant](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fdkwolf1%2Fha-deco%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fscheduled_wifi_optimization.yaml)
+
+Create an automation from the blueprint and select your Deco mesh, scan days
+and time. It defaults to Monday and Thursday at 04:00, in scan-only mode.
+Enable **Apply confirmed recommendations** to let it optimize your Wi-Fi.
+
+To get a notification after a measured change, select at least one channel
+sensor from the same mesh and add a notification action. Use
+`{{ deco_notification_title }}` for the title and
+`{{ deco_notification_message }}` for the message. Sensors and notification
+actions are optional. If the Deco does not confirm the optimization or no
+change can be measured, the notification action does not run.
+
+#### Scheduled optimization with a notification
+
+This example runs **Monday and Thursday at 04:00**, in Home Assistant's local
+time. It only sends a notification after the Deco acknowledges optimization,
+reports optimal channel quality, and at least one available channel or channel
+width reading changes. The notification shows the before and after readings.
+
+In the YAML editor for a new automation, replace `YOUR_DECO_CONFIG_ENTRY_ID`,
+both channel sensor entity IDs, and `notify.mobile_app_phone`. Use the 2.4 GHz
+and 5 GHz **channel** sensors of your main Deco, not the channel-width sensors.
+To find the config entry ID, select your Deco in the **Scan Wi-Fi** action in
+Developer Tools and switch to YAML mode without running it. If your firmware
+does not expose the channel sensors, this example cannot verify changes for the
+notification.
+
+```yaml
+alias: Optimize Deco Wi-Fi on Monday and Thursday
+mode: single
+
+triggers:
+  - trigger: time
+    at: "04:00:00"
+
+conditions:
+  - condition: time
+    weekday: [mon, thu]
+
+variables:
+  deco: "YOUR_DECO_CONFIG_ENTRY_ID"
+  channel_24: sensor.main_deco_wifi_channel_2_4_ghz
+  channel_5: sensor.main_deco_wifi_channel_5_ghz_1
+
+actions:
+  - action: homeassistant.update_entity
+    target:
+      entity_id: "{{ channel_24 }}"
+  - variables:
+      before: >-
+        {{ [states(channel_24) | int(-1), state_attr(channel_24, 'channel_width_mhz') | int(-1),
+            states(channel_5) | int(-1), state_attr(channel_5, 'channel_width_mhz') | int(-1)] }}
+  - action: tplink_deco.scan_wifi
+    data:
+      config_entry_id: "{{ deco }}"
+    response_variable: scan
+  - condition: template
+    value_template: "{{ scan.get('can_optimize') == true and scan.get('scan_id') }}"
+  - action: tplink_deco.optimize_wifi
+    data:
+      config_entry_id: "{{ deco }}"
+      scan_id: "{{ scan.scan_id }}"
+    response_variable: result
+  - condition: template
+    value_template: >-
+      {{ result.get('outcome') == 'advice_cleared'
+         and result.get('acknowledged') == true }}
+  - variables:
+      after: >-
+        {{ [states(channel_24) | int(-1), state_attr(channel_24, 'channel_width_mhz') | int(-1),
+            states(channel_5) | int(-1), state_attr(channel_5, 'channel_width_mhz') | int(-1)] }}
+  - condition: template
+    value_template: >-
+      {% set ns = namespace(changed=false) %}
+      {% for old, new in zip(before, after) %}
+        {% if old > 0 and new > 0 and old != new %}
+          {% set ns.changed = true %}
+        {% endif %}
+      {% endfor %}
+      {{ ns.changed }}
+  - action: notify.mobile_app_phone
+    data:
+      title: Deco Wi-Fi optimized
+      message: |-
+        {% macro show(value) -%}
+          {{ value if value > 0 else 'unknown' }}
+        {%- endmacro %}
+        Deco advice: optimization recommended → optimal.
+        2.4 GHz: channel {{ show(before[0]) }} → {{ show(after[0]) }}, width {{ show(before[1]) }} → {{ show(after[1]) }} MHz.
+        5 GHz: channel {{ show(before[2]) }} → {{ show(after[2]) }}, width {{ show(before[3]) }} → {{ show(after[3]) }} MHz.
+```
+
+#### SSH fingerprint changes
 
 If a key changes unexpectedly, do not accept it. Verify the address and reason
 for the change first. After an intentional replacement or reset, use
