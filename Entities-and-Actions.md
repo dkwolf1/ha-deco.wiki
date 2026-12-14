@@ -14,6 +14,9 @@ automatically resolved link or `manual` for a configured Ethernet fallback.
 When no link is known, these attributes are omitted; the tracker can still
 report Ethernet and be online. See [Mesh topology](Configuration#mesh-topology).
 
+The main Deco also has an **Operating mode** diagnostic and, on supported
+firmware, a **DHCP address reservations** sensor. See [DHCP reservations](Configuration#dhcp-reservations).
+
 ### Client trackers
 
 One tracker is created for each known client. Attributes can include:
@@ -22,6 +25,8 @@ One tracker is created for each known client. Attributes can include:
 - connection type and network interface
 - current upload and download rate
 - connected Deco name and identifier
+- `reserved_ip` when the reservation table is available, separate from the
+  current IP address
 
 Last descriptive attributes can be retained after a client disconnects.
 The disconnected client's rate is excluded from throughput totals. Since
@@ -71,6 +76,11 @@ Depending on available data, the integration creates:
 - client timeout count and query mode
 - last Deco and client errors
 - last mesh check timestamp and per-node results (v4.6.0)
+- [Operating mode](Configuration#operating-mode) on the main Deco: Router,
+  Access point, or Unknown (v4.7.0)
+- [DHCP address reservations](Configuration#view-existing-reservations) on the
+  main Deco: reservation count and a read-only table on supported firmware
+  (v4.7.0)
 
 Most technical sensors appear in the device's **Diagnostics** section. Many
 diagnostic entities are disabled by default; enable the ones you need in the
@@ -130,6 +140,11 @@ the normal Deco status and does not change any network settings.
 | Connection | The last reported LAN (Ethernet) or Wi-Fi bands. Two bands means both were reported, not that the ping used both. The main Deco does not normally report a backhaul. |
 | No reply | Home Assistant sent the requests but received no answer. This does not prove that the Deco is offline. |
 | No address / probe unavailable | Home Assistant had no usable address, or could not perform the measurement. Neither means packet loss. |
+
+Compare several checks under similar conditions before drawing conclusions
+about occasional packet loss or high response times. This check measures
+reachability from Home Assistant to the Decos; it does not measure internet
+speed, client connectivity, or Wi-Fi interference.
 
 The [mesh health action](#check-deco-mesh-health) returns the same report. The
 button and action were tested on a mixed X50/M4R mesh, including with a satellite
@@ -212,6 +227,14 @@ Each node includes a `connections` list (empty when unknown), the original
 `backhaul` when reported, and a status. Packet counts and response time are
 available when the probe ran; response time is null if there were no replies.
 The action returns `running` if a check for that mesh is already in progress.
+
+### Reserve current client IP (experimental)
+
+`tplink_deco.reserve_current_ip` takes the `entity_id` of an online Deco
+client tracker. It can return `changed` and `reserved_ip` after verification.
+It requires administrator access, explicit opt-in, and Deco router mode.
+See [Reserve a client's current IP](Configuration#reserve-a-clients-current-ip)
+for setup, supported behavior and the Wi-Fi interruption warning.
 
 ### Scan and optimize Wi-Fi (v4.4.0)
 

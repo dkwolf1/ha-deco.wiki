@@ -15,7 +15,7 @@ in the confirmation menu. Saving only updates the selected section.
 | --- | --- |
 | Connection and security | [HTTP, HTTPS and certificates](#connection-settings) |
 | Polling and presence | [Polling intervals, presence and timeouts](#polling-settings) |
-| Clients and device names | [Trackers and names](#device-and-entity-settings), [blocking](#show-experimental-client-blocking-controls), [renaming](#show-experimental-client-renaming-controls) |
+| Clients and device names | [Trackers and names](#device-and-entity-settings), [DHCP reservations](#dhcp-reservations), [blocking](#show-experimental-client-blocking-controls), [renaming](#show-experimental-client-renaming-controls) |
 | Wi-Fi | [Optional controls](#experimental-wi-fi-optimization), [Guest and IoT switches](#experimental-wi-fi-switches), [automations](#wifi-scan-and-optimization-automations) |
 | Mesh topology | [Manually select or remove an Ethernet uplink](#mesh-topology) |
 | Logs | [Set up a syslog receiver](Syslog#configure-the-entry) or [download one log](Entities-and-Actions#download-the-deco-system-log) |
@@ -355,6 +355,75 @@ Maximum time to wait for a router request. Increasing this can help slow firmwar
 ### Timeout error retry count
 
 Number of retries after a request timeout. Higher values can improve tolerance but also extend a slow polling cycle and increase router load.
+
+## DHCP reservations
+
+Since **v4.7.0**, ha-deco can read a compatible Deco's IPv4 DHCP reservation
+table and, if explicitly enabled, add a reservation for a connected client.
+These are reservations managed by the Deco, not static IP settings on the client.
+
+### Operating mode
+
+The main Deco's **Operating mode** diagnostic sensor reads the firmware's
+`sysmode` field. The reservation action checks the mode again before writing;
+it does not rely on the last value shown by the sensor.
+
+| Operating mode | Can Home Assistant create a reservation? |
+| --- | --- |
+| Router | Yes, if the Deco provides DHCP, the firmware supports the action, and the experimental option is enabled. |
+| Access point | No. Create the reservation on the router that provides DHCP for the network. |
+| Unknown | No. If the firmware does not return a usable mode, the action stops without writing. |
+
+### View existing reservations
+
+- On the main Deco's device page under **Diagnostics**, **DHCP address
+  reservations** shows the count. Its attributes include the reservation
+  table and, when reported, the maximum number of entries. The table lists
+  the reserved IPv4 address, MAC address and known client name.
+- On a Deco client tracker, `reserved_ip` is the address the Deco should
+  assign to that client. It is not necessarily the address the client is
+  using right now. A tracker may pick up a changed reservation on its next
+  update.
+- Reading does not require the experimental write option. If the firmware
+  does not expose a readable table, the reservation sensor may be absent.
+  An absent sensor does not mean there are zero reservations. In access
+  point mode, an empty table says nothing about your main router's
+  reservations.
+
+### Reserve a client's current IP
+
+> **Warning:** Adding a DHCP reservation can briefly interrupt Wi-Fi. Test at
+> a time when a short interruption is acceptable.
+
+1. In **Settings > Devices & services > TP-Link Deco**, open the options for
+   the mesh. Under **Clients and device names**, enable **Allow creating DHCP
+   reservations (experimental)** and save. This option is off by default.
+2. As a Home Assistant administrator, open **Developer Tools > Actions >
+   Reserve current client IP (experimental)**. Select an online client's
+   Deco tracker, not a Deco node. The integration uses the current IPv4
+   address reported by the Deco; you do not enter an address yourself.
+3. Run the action. The integration reads the table back to confirm the
+   reservation. A new entry returns `changed: true` and `reserved_ip`.
+   If the same reservation already exists, it returns `changed: false`
+   without writing a duplicate.
+
+The action does not overwrite a different reservation for the same client
+or use an IP already reserved for another client. It does not choose an
+arbitrary IP, edit or remove a reservation, or manage an external DHCP server.
+Use the Deco app to edit or remove reservations managed by the Deco. If a
+write cannot be confirmed, check the app before retrying.
+
+### Confirmed hardware
+
+- [Jan Vilhuber's X55/XE75 mesh](https://github.com/dkwolf1/ha-deco/pull/51#issuecomment-7703576673):
+  X55 firmware 1.11.1 in router mode, four XE75 satellites, Home Assistant
+  2026.12.2. Two reservations were added successfully; repeating the action
+  did not create a duplicate. Wi-Fi clients briefly disconnected, including
+  when the equivalent operation was performed in the Deco app.
+- **X50 in access point mode:** the local read returned `sysmode: AP`.
+  This confirms mode detection on that setup, not reservation writing.
+
+Other models and firmware may report the mode differently or omit the table.
 
 ## Device and entity settings
 
