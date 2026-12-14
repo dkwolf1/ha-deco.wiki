@@ -133,6 +133,10 @@ in that mesh. Under **Diagnostics**, open **Last mesh check** and view its
 attributes for the total, replies, and per-node details. This is separate from
 the normal Deco status and does not change any network settings.
 
+Since v4.7.1, the last check time and per-node results are restored after
+Home Assistant restarts or the integration reloads. These are the previous
+results, not a fresh measurement. Run a new check to update them.
+
 | Result | What it means |
 | --- | --- |
 | Replies | How many requests got an answer. One missed reply is a snapshot, not proof of a fault. |
