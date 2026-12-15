@@ -8,7 +8,7 @@ have a settings menu under **Settings > Devices & services > TP-Link Deco**.
 For an existing installation, open **Settings > Devices & services >
 TP-Link Deco** and choose the options for your mesh. Select **Connection and
 security**, **Polling and presence**, **Clients and device names**, **Wi-Fi**,
-**Mesh topology**, or **Logs**. After editing, choose **Save changes** or **Back without saving**
+**Mesh topology**, **Satellite performance (experimental)**, or **Logs**. After editing, choose **Save changes** or **Back without saving**
 in the confirmation menu. Saving only updates the selected section.
 
 | Menu section | Guide |
@@ -18,6 +18,7 @@ in the confirmation menu. Saving only updates the selected section.
 | Clients and device names | [Trackers and names](#device-and-entity-settings), [DHCP reservations](#dhcp-reservations), [blocking](#show-experimental-client-blocking-controls), [renaming](#show-experimental-client-renaming-controls) |
 | Wi-Fi | [Optional controls](#experimental-wi-fi-optimization), [Guest and IoT switches](#experimental-wi-fi-switches), [automations](#wifi-scan-and-optimization-automations) |
 | Mesh topology | [Manually select or remove an Ethernet uplink](#mesh-topology) |
+| Satellite performance | [Set up optional CPU and memory sensors](#satellite-performance) |
 | Logs | [Set up a syslog receiver](Syslog#configure-the-entry) or [download one log](Entities-and-Actions#download-the-deco-system-log) |
 
 The new installation wizard asks for the connection and basic polling settings.
@@ -356,22 +357,45 @@ Maximum time to wait for a router request. Increasing this can help slow firmwar
 
 Number of retries after a request timeout. Higher values can improve tolerance but also extend a slow polling cycle and increase router load.
 
+## Satellite performance
+
+Since **v4.8.0**, Home Assistant can read CPU and memory directly from
+compatible satellites over HTTPS. This is optional per node and separate
+from the main Deco's existing performance readings.
+
+1. Open **Satellite performance (experimental) > Fetch HTTPS fingerprints**
+   in the integration options. Select one or more available satellites.
+2. Verify each shown SHA-256 HTTPS certificate fingerprint independently.
+   The initial retrieval sends no login credentials; it does not prove a
+   satellite's identity. Do not use the main Deco's or the SSH fingerprint.
+3. Confirm the fingerprints and select **Save changes**. The CPU and memory
+   sensors appear under **Diagnostics** on each selected satellite.
+
+**Enter manually or disable** lets you supply a verified fingerprint for a
+single node or remove its saved enrollment. If a certificate changes, that
+node's readings stop rather than accepting a new certificate automatically.
+Check the node and repeat fingerprint enrollment. The other Deco readings
+continue independently. Satellite readings refresh about once a minute when
+polling is enabled. Confirmed on X50 and M4R satellites; other models and
+firmware may not expose these readings.
+
 ## DHCP reservations
 
 Since **v4.7.0**, ha-deco can read a compatible Deco's IPv4 DHCP reservation
 table and, if explicitly enabled, add a reservation for a connected client.
+Since **v4.8.0**, the same opt-in permits removing a reservation.
 These are reservations managed by the Deco, not static IP settings on the client.
 
 ### Operating mode
 
 The main Deco's **Operating mode** diagnostic sensor reads the firmware's
-`sysmode` field. The reservation action checks the mode again before writing;
+`sysmode` field. Each reservation action checks the mode again before writing;
 it does not rely on the last value shown by the sensor.
 
-| Operating mode | Can Home Assistant create a reservation? |
+| Operating mode | Can Home Assistant add or remove a reservation? |
 | --- | --- |
 | Router | Yes, if the Deco provides DHCP, the firmware supports the action, and the experimental option is enabled. |
-| Access point | No. Create the reservation on the router that provides DHCP for the network. |
+| Access point | No. Manage reservations on the router that provides DHCP for the network. |
 | Unknown | No. If the firmware does not return a usable mode, the action stops without writing. |
 
 ### View existing reservations
@@ -396,8 +420,8 @@ it does not rely on the last value shown by the sensor.
 > a time when a short interruption is acceptable.
 
 1. In **Settings > Devices & services > TP-Link Deco**, open the options for
-   the mesh. Under **Clients and device names**, enable **Allow creating DHCP
-   reservations (experimental)** and save. This option is off by default.
+   the mesh. Under **Clients and device names**, enable **Allow DHCP reservation
+   changes (experimental)** and save. This option is off by default.
 2. As a Home Assistant administrator, open **Developer Tools > Actions >
    Reserve current client IP (experimental)**. Select an online client's
    Deco tracker, not a Deco node. The integration uses the current IPv4
@@ -409,9 +433,26 @@ it does not rely on the last value shown by the sensor.
 
 The action does not overwrite a different reservation for the same client
 or use an IP already reserved for another client. It does not choose an
-arbitrary IP, edit or remove a reservation, or manage an external DHCP server.
-Use the Deco app to edit or remove reservations managed by the Deco. If a
-write cannot be confirmed, check the app before retrying.
+arbitrary IP, edit a reservation in place, or manage an external DHCP server.
+Use the Deco app to edit a reservation. If a write cannot be confirmed, check
+the app before retrying.
+
+### Remove a DHCP reservation
+
+> **Warning:** Removing a reservation can briefly interrupt Wi-Fi. The
+> client may keep its current IP until its DHCP lease renews.
+
+1. Enable **Allow DHCP reservation changes (experimental)** in the mesh options.
+2. As a Home Assistant administrator, open **Developer Tools > Actions >
+   Remove DHCP reservation (experimental)**. Select the client's Deco tracker,
+   enable **Confirm removal**, and run the action.
+3. A verified removal returns `changed: true` and the former `removed_ip`.
+   If the reservation was already absent, the action does not write and
+   returns `changed: false` and `removed_ip: null`.
+
+The action only removes the reservation for that client. It cannot change
+reservations on another DHCP server. Jan confirmed removal and a no-op on
+repeat on his [X55/XE75 mesh in router mode](https://github.com/dkwolf1/ha-deco/pull/51#issuecomment-7728798428).
 
 ### Confirmed hardware
 

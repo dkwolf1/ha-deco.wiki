@@ -68,8 +68,9 @@ Depending on available data, the integration creates:
 - IP address
 - 2.4 GHz and 5 GHz BSSID
 - backhaul type, speed, and maximum speed
-- CPU usage, raw and smoothed
-- memory usage, raw and smoothed
+- CPU and memory usage, raw and smoothed, on the main Deco
+- [CPU and memory usage per satellite](Configuration#satellite-performance)
+  after optional HTTPS fingerprint enrollment, on supported firmware (v4.8.0)
 - mobile data usage on supported cellular Deco firmware
 - Deco and client coordinator response times
 - last successful update timestamps
@@ -239,6 +240,14 @@ client tracker. It can return `changed` and `reserved_ip` after verification.
 It requires administrator access, explicit opt-in, and Deco router mode.
 See [Reserve a client's current IP](Configuration#reserve-a-clients-current-ip)
 for setup, supported behavior and the Wi-Fi interruption warning.
+
+### Remove DHCP reservation (experimental)
+
+`tplink_deco.remove_dhcp_reservation` takes the `entity_id` of a Deco client
+tracker and requires `confirm: true`, administrator access, explicit opt-in,
+and Deco router mode. It can return `changed` and `removed_ip` after verification.
+See [DHCP removal](Configuration#remove-a-dhcp-reservation) for the Wi-Fi warning
+and details about active leases.
 
 ### Scan and optimize Wi-Fi (v4.4.0)
 
