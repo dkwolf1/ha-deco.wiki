@@ -2,6 +2,7 @@
 
 The following models have been reported working with at least one hardware and firmware combination:
 
+- Deco BE22
 - Deco M4
 - Deco M5
 - Deco M9 Plus
@@ -24,9 +25,28 @@ This list is not a guarantee for every regional firmware, hardware revision, or 
 
 ## Known firmware notes
 
+### Deco BE22
+
+Community-tested as the main Deco on hardware **BR/1.6** (label; the API
+reported `hardware_ver` as `1.0`) with firmware
+`1.3.5 Build 26111212 Rel. 60341`. LuCI login, device and client lists,
+per-client speeds, performance data, and logout worked.
+See [discussion #67](https://github.com/dkwolf1/ha-deco/discussions/67).
+
 ### Deco S7
 
 The documented S7 firmware `1.3.0 Build 20220609 Rel. 64814` uses a legacy encrypted local web session over HTTP. The integration supports its authentication and numeric string responses, but manual system-log download and automatic syslog forwarding are unavailable for this legacy transport. Enabling forwarding results in one warning, then forwarding stops until the integration is reloaded.
+
+Hardware **1.0** with firmware `1.6.3 Build 20260327 Rel. 7218` was
+[community-tested](https://github.com/dkwolf1/ha-deco/discussions/67) by
+connecting directly to an S7 wired satellite in a BE22 mesh. The LuCI key
+request returned HTTP 401, then legacy login, device and client lists, and
+performance data worked. Logout returned HTTP 200 with an empty body.
+[PR #66](https://github.com/dkwolf1/ha-deco/pull/66), released in v4.9.0,
+keeps the session ID out of that debug message.
+
+Both reports were read-only tests on commit `f740646`. They do not confirm
+support for optional controls or other hardware and firmware combinations.
 
 ### System-log feature coverage
 
