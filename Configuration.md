@@ -6,20 +6,18 @@ have a settings menu under **Settings > Devices & services > TP-Link Deco**.
 ## Open the integration options
 
 For an existing installation, open **Settings > Devices & services >
-TP-Link Deco** and choose the options for your mesh. Select **Connection and
-security**, **Polling and presence**, **Clients and device names**, **Wi-Fi**,
-**Mesh topology**, **Satellite performance (experimental)**, or **Logs**. After editing, choose **Save changes** or **Back without saving**
-in the confirmation menu. Saving only updates the selected section.
+TP-Link Deco** and choose the options for your mesh. The following menu layout
+applies from v4.9.0. After editing, choose **Save changes** or **Back without
+saving**. Saving only updates the selected section.
 
 | Menu section | Guide |
 | --- | --- |
 | Connection and security | [HTTP, HTTPS and certificates](#connection-settings) |
-| Polling and presence | [Polling intervals, presence and timeouts](#polling-settings) |
-| Clients and device names | [Trackers and names](#device-and-entity-settings), [DHCP reservations](#dhcp-reservations), [blocking](#show-experimental-client-blocking-controls), [renaming](#show-experimental-client-renaming-controls) |
-| Wi-Fi | [Optional controls](#experimental-wi-fi-optimization), [Guest and IoT switches](#experimental-wi-fi-switches), [automations](#wifi-scan-and-optimization-automations) |
-| Mesh topology | [Manually select or remove an Ethernet uplink](#mesh-topology) |
-| Satellite performance | [Set up optional CPU and memory sensors](#satellite-performance) |
-| Logs | [Set up a syslog receiver](Syslog#configure-the-entry) or [download one log](Entities-and-Actions#download-the-deco-system-log) |
+| Wi-Fi and optimization | [Scan and optimize](#experimental-wi-fi-optimization), [Guest and IoT switches](#experimental-wi-fi-switches), [automations](#wifi-scan-and-optimization-automations) |
+| LED control | [LED status and per-Deco control](#deco-leds) |
+| Clients and DHCP | [Trackers](#device-and-entity-settings), [DHCP reservations](#dhcp-reservations), [blocking](#show-experimental-client-blocking-controls), [renaming](#show-experimental-client-renaming-controls), [Device naming](#name-prefixes-and-postfixes) |
+| Mesh and satellites | [Ethernet uplinks](#mesh-topology) and [optional CPU and memory sensors](#satellite-performance) |
+| Updates and logs | [Polling intervals, presence and timeouts](#polling-settings), [syslog forwarding](Syslog#configure-the-entry) |
 
 The new installation wizard asks for the connection and basic polling settings.
 You can show advanced polling during setup or change it later. Since v4.6.3,
@@ -142,7 +140,7 @@ a certificate replacement with this option enabled; see [issue #49](https://gith
 ## Experimental Wi-Fi optimization
 
 Available since v4.2.0. The feature is experimental and off by default.
-Open the **Wi-Fi** section of the entry's settings to configure it.
+Open **Wi-Fi and optimization** in the entry's settings to configure it.
 To turn it off again, disable the experimental Wi-Fi option for that Deco entry.
 Regular polling and read-only Wi-Fi status sensors continue to work separately.
 Live scanning and optimization were tested on the Deco X50 (hardware 1.0,
@@ -363,7 +361,7 @@ Since **v4.8.0**, Home Assistant can read CPU and memory directly from
 compatible satellites over HTTPS. This is optional per node and separate
 from the main Deco's existing performance readings.
 
-1. Open **Satellite performance (experimental) > Fetch HTTPS fingerprints**
+1. Open **Mesh and satellites > Satellite performance (experimental) > Fetch HTTPS fingerprints**
    in the integration options. Select one or more available satellites.
 2. Verify each shown SHA-256 HTTPS certificate fingerprint independently.
    The initial retrieval sends no login credentials; it does not prove a
@@ -378,6 +376,32 @@ Check the node and repeat fingerprint enrollment. The other Deco readings
 continue independently. Satellite readings refresh about once a minute when
 polling is enabled. Confirmed on X50 and M4R satellites; other models and
 firmware may not expose these readings.
+
+## Deco LEDs
+
+Since **v4.9.0**, open **LED control** in the integration options and enable
+**Show experimental LED status**. This feature reuses the saved TP-Link
+owner account and verified **SSH** fingerprint from Wi-Fi optimization.
+Keep that feature configured and enabled; there is no need to run a scan.
+
+The **LED mode** diagnostic sensor appears on supported Decos. It shows the
+configured mode, not the physical LED's current state. **Follows main Deco**
+is read-only. Where available, it also shows the main Deco's mode and times.
+
+To change one Deco, first enable **individual LED control** in the Deco app
+and make sure the Deco already has its own profile. As an
+administrator, open **Developer Tools > Actions** and use one of:
+
+- **Turn Deco LED on or off (experimental)** for Always on or Always off.
+- **Set Deco LED schedule (experimental)** for Scheduled off. Enter
+  both start and end times. Schedules crossing midnight are supported.
+
+Select one Deco and explicitly confirm. The integration checks the other
+individual profiles after writing. Changing the main Deco also affects any
+nodes that follow it; it does not change the profiles of independently
+controlled satellites. If verification fails, check the Deco app before
+retrying. There is no mesh-wide action. The schedule is saved on the Deco.
+Tested on X50 satellites in AP mode; an M4R follower was read-only.
 
 ## DHCP reservations
 
@@ -420,7 +444,7 @@ it does not rely on the last value shown by the sensor.
 > a time when a short interruption is acceptable.
 
 1. In **Settings > Devices & services > TP-Link Deco**, open the options for
-   the mesh. Under **Clients and device names**, enable **Allow DHCP reservation
+   the mesh. Under **Clients and DHCP**, enable **Allow DHCP reservation
    changes (experimental)** and save. This option is off by default.
 2. As a Home Assistant administrator, open **Developer Tools > Actions >
    Reserve current client IP (experimental)**. Select an online client's

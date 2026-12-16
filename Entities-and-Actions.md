@@ -71,6 +71,7 @@ Depending on available data, the integration creates:
 - CPU and memory usage, raw and smoothed, on the main Deco
 - [CPU and memory usage per satellite](Configuration#satellite-performance)
   after optional HTTPS fingerprint enrollment, on supported firmware (v4.8.0)
+- [LED mode](Configuration#deco-leds) per supported Deco (v4.9.0)
 - mobile data usage on supported cellular Deco firmware
 - Deco and client coordinator response times
 - last successful update timestamps
@@ -248,6 +249,26 @@ tracker and requires `confirm: true`, administrator access, explicit opt-in,
 and Deco router mode. It can return `changed` and `removed_ip` after verification.
 See [DHCP removal](Configuration#remove-a-dhcp-reservation) for the Wi-Fi warning
 and details about active leases.
+
+### Deco LEDs (v4.9.0)
+
+The sensor with translation key `led_mode` is attached to each supported
+Deco. Its states are `always_on`, `always_off`, `scheduled_off` and
+`follows_main`. Optional attributes are `off_from` and `off_until` (HH:MM)
+and `main_mode` for followers. A true `can_control` attribute indicates a
+Deco eligible for the actions; each action revalidates the target.
+
+| Action | Required fields |
+| --- | --- |
+| `tplink_deco.set_deco_led` | `device_id`, `mode` (`always_on` or `always_off`), `confirm: true` |
+| `tplink_deco.set_deco_led_schedule` | `device_id`, `off_from`, `off_until`, `confirm: true` |
+
+Use the Home Assistant device registry ID, not an entity ID or MAC. These
+experimental actions require a signed-in administrator and one online
+Deco with a supported individual profile. Followers reflect changes to the
+main Deco. A verified result can return `changed` and
+`other_profiles_unchanged`; the latter refers to independently stored
+profiles. See [LED setup](Configuration#deco-leds).
 
 ### Scan and optimize Wi-Fi (v4.4.0)
 
