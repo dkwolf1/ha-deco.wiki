@@ -36,13 +36,21 @@ If the log says `unexpected character, expected a JSON value`, the selected addr
 ## HTTPS fingerprint mismatch
 
 The integration refuses to log in. Check that the HTTPS address still points
-to your main Deco and that the certificate was intentionally replaced. Verify
-the new fingerprint through a trusted method before saving it in
-**Connection and security**. Do not switch to HTTP merely to clear the error.
+to your main Deco. In v4.9.1 and later, open **Settings > System > Repairs**
+and follow the [main Deco HTTPS repair](Configuration#recover-when-the-main-deco-certificate-changes).
+It also works in `setup_retry`, when integration options are unavailable.
+Verify the replacement fingerprint through a trusted method before
+confirming. Do not remove and re-add the entry or switch to HTTP merely to
+clear the error.
 If the Deco repeatedly regenerates a self-signed certificate, see
 [HTTPS without certificate verification](Configuration#https-without-certificate-verification)
 for the optional trade-off. The integration never changes verification modes
 automatically.
+
+If only satellite CPU/RAM sensors are affected, use the named satellite's
+[HTTPS repair](Configuration#satellite-performance). For LED and Wi-Fi
+optimization errors after an SSH key change, use the separate
+[SSH key repair](Configuration#ssh-fingerprint-changes).
 
 ## Authentication and session conflicts
 

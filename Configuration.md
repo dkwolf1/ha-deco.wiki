@@ -116,6 +116,21 @@ HTTPS. If a changed certificate is genuine, independently verify
 its replacement before confirming it. The HTTPS fingerprint is separate from
 the SSH fingerprint used for experimental Wi-Fi controls.
 
+#### Recover when the main Deco certificate changes
+
+Since **v4.9.1**, open **Settings > System > Repairs** and select the main
+Deco HTTPS certificate repair. This also works when Home Assistant is
+retrying setup (`setup_retry`) and the integration options cannot open.
+Compare the saved and current SHA-256 fingerprints. Verify the replacement
+independently before confirming it. The repair tests a pinned, read-only
+connection before replacing the pin. A failed test leaves the saved pin in
+place. On success, the existing integration entry reloads without changing
+its entity IDs or turning off pin verification.
+
+Confirmed on a BE25 with Home Assistant 2026.12.3: all 284 existing entity
+IDs were retained and polling recovered on all four nodes. See
+[the test report](https://github.com/dkwolf1/ha-deco/issues/73#issuecomment-7967802248).
+
 ### HTTPS without certificate verification
 
 Available from v4.6.1. Use this only on a trusted local network when standard
@@ -278,9 +293,13 @@ actions:
 #### SSH fingerprint changes
 
 If a key changes unexpectedly, do not accept it. Verify the address and reason
-for the change first. After an intentional replacement or reset, use
-**Retrieve and confirm the SSH fingerprint again** to review the new key.
-Canceling the confirmation leaves the saved settings unchanged.
+for the change first. Since **v4.9.1**, a detected change opens a separate
+repair under **Settings > System > Repairs**. It shows the saved and current
+SSH fingerprints and tests the replacement with a read-only request after
+you confirm it. Canceling or a failed test leaves the saved key unchanged.
+You can still use **Retrieve and confirm the SSH fingerprint again** in
+the integration options. This key is separate from all HTTPS fingerprints.
+Wi-Fi optimization commands are not retried automatically by the repair.
 
 > **Access Point mode:** One Deco X50 V1.0 mesh on firmware 1.11.1 Build
 > 26081714 Rel. 32981 [refused the local connection on TCP port 20001](https://github.com/dkwolf1/ha-deco/issues/37).
@@ -370,12 +389,17 @@ from the main Deco's existing performance readings.
    sensors appear under **Diagnostics** on each selected satellite.
 
 **Enter manually or disable** lets you supply a verified fingerprint for a
-single node or remove its saved enrollment. If a certificate changes, that
-node's readings stop rather than accepting a new certificate automatically.
-Check the node and repeat fingerprint enrollment. The other Deco readings
-continue independently. Satellite readings refresh about once a minute when
-polling is enabled. Confirmed on X50 and M4R satellites; other models and
-firmware may not expose these readings.
+single node or remove its saved enrollment. Since **v4.9.1**, if a satellite
+presents a changed HTTPS certificate, its own repair under **Settings >
+System > Repairs** shows both fingerprints. Only confirm a replacement you
+have independently verified. Home Assistant tests a pinned CPU/RAM read
+before saving it. A login rejection is reported separately and does not
+replace a pin. Other Deco readings continue independently.
+
+Satellite readings refresh about once a minute when polling is enabled.
+Readings were verified on X50 and M4R; certificate recovery was also
+confirmed on two [XE75 satellites](https://github.com/dkwolf1/ha-deco/issues/71#issuecomment-7971991862)
+with firmware `1.5.0 Build 20260603 Rel. 14401`. Other firmware may differ.
 
 ## Deco LEDs
 
